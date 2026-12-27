@@ -1,0 +1,27 @@
+\begin{table}[htbp]
+\centering
+\caption{Paired extension contrasts (percentage points, mean (sample SD)). $U_m$: original model minus validation-selected MLP; $E_m$: original minus degree-preserving rewired variant. Each cell summarizes five matched splits. SGFormer is not randomized in this extension.}
+\label{tab:moderncontrast}
+\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{llrrr}
+\toprule
+Dataset & Model & $U_m$ & $E_m$ & Positive $U_m/E_m$\\
+\midrule
+Cora & GPR-GNN & +28.8 (1.6) & +46.3 (1.3) & 5/5\\
+Cora & SGFormer & +20.9 (1.9) & --- & 5/---\\
+Cora & c-IGNN & +24.9 (0.9) & +31.5 (1.2) & 5/5\\
+CiteSeer & GPR-GNN & +12.5 (2.8) & +36.9 (1.3) & 5/5\\
+CiteSeer & SGFormer & +6.9 (3.4) & --- & 5/---\\
+CiteSeer & c-IGNN & +10.3 (2.3) & +25.6 (5.0) & 5/5\\
+PubMed & GPR-GNN & +8.2 (3.3) & +13.6 (3.5) & 5/5\\
+PubMed & SGFormer & +5.4 (2.7) & --- & 5/---\\
+PubMed & c-IGNN & +5.8 (1.8) & +5.8 (1.6) & 5/5\\
+Roman-empire & GPR-GNN & -5.1 (2.9) & -1.3 (2.1) & 0/2\\
+Roman-empire & SGFormer & +1.2 (1.3) & --- & 4/---\\
+Roman-empire & c-IGNN & +1.0 (3.1) & +8.4 (2.8) & 2/5\\
+Amazon-ratings & GPR-GNN & +0.6 (0.4) & +3.6 (4.6) & 5/4\\
+Amazon-ratings & SGFormer & +0.3 (2.9) & --- & 2/---\\
+Amazon-ratings & c-IGNN & -6.8 (1.8) & +0.0 (0.0) & 0/0\\
+\bottomrule
+\end{tabular}
+\end{table}

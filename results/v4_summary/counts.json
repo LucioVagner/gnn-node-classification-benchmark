@@ -1,0 +1,13 @@
+{
+  "graphs": 56,
+  "benchmark_graphs": 8,
+  "synthetic_graphs": 48,
+  "selection_cases": 256,
+  "benchmark_cases": 160,
+  "synthetic_cases": 96,
+  "classifier_selected_records": 6016,
+  "classifier_candidate_fits": 12032,
+  "convergence_warnings": 0,
+  "neural_selected_records": 24,
+  "neural_candidate_fits": 144
+}

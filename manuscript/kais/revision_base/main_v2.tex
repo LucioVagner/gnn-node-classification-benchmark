@@ -1,0 +1,334 @@
+\documentclass[pdflatex,sn-basic]{sn-jnl}
+\usepackage{graphicx,booktabs,amsmath,amssymb}
+\graphicspath{{figures/}}
+\begin{document}
+\raggedbottom
+\title[When do edges help?]{When Do Edges Help? A Degree-Preserving Diagnostic for Node Classification with Limited Training Labels}
+% REVIEW COPY. Replace this block with verified author names, affiliations,
+% corresponding-author email and author order if the journal requests a named file.
+% The current review policy must be confirmed in the submission portal.
+\author[1]{\fnm{Anonymous} \sur{authors}}
+\affil[1]{\orgname{Review draft: author details pending verification}}
+\abstract{Graph neural networks combine node attributes with graph structure, but the value of observed edges need not equal the benefit of smoothing relative to a feature-only classifier. We separate these quantities through paired contrasts between raw attributes, fixed propagation and degree-preserving rewiring, holding the downstream classifier family and regularization search space constant. The study compares feature-only, propagation, learned message-passing, uniform-walk and feature-fusion pipelines on five graphs using matched partitions with 20 training labels per class. Original-edge GCNs exceed their degree-preserving counterparts by 51.2, 40.4 and 20.2 macro-F1 percentage points on Cora, CiteSeer and PubMed, respectively. Yet CiteSeer two-hop propagation underperforms raw attributes by 3.4 points despite outperforming its randomized counterpart by 28.5 points. On Roman-empire, two-hop smoothing loses 15.0 points against raw features, whereas concatenating raw and propagated features improves on raw features by 5.5 points. Label-budget, null-realization and neural-configuration sensitivity checks qualify the findings. A retrospective validation-only representation-choice illustration uses 25 existing cases; the underlying artifact contains 605 held-out evaluation records and exact split indices. The results show why both graph-free and degree-preserving negative controls are needed when assessing neighborhood aggregation under limited training labels.}
+\keywords{Graph mining, node classification, limited training labels, degree-preserving rewiring, feature propagation, reproducibility}
+\maketitle
+\clearpage
+\section{Introduction}
+Graph mining seeks to extract predictive information from relationships among entities as well as their individual attributes. Nodes in a relational dataset may be predicted from their attributes, their connections, or both. In a citation network, for example, an article's subject may be related to the terms it contains and the articles it cites. With few labeled nodes, pooling neighboring attributes can provide a useful inductive bias. Graph convolutional networks (GCNs) \citep{kipf} and GraphSAGE \citep{hamilton} learn transformations that exploit such neighborhoods, while random-walk embeddings \citep{grover,perozzi} learn topology-derived representations before supervised fitting. Simple fixed propagation can also be highly competitive \citep{wu,frasca}. Comparisons where classifiers receive different sources of information cannot attribute their predictive differences to architecture alone.
+
+A second ambiguity concerns graph utility. If a graph-based classifier outperforms the same classifier on shuffled edges, the observed connection arrangement may contain task-relevant information. This does not imply that the graph-based predictor improves upon a strong attribute-only predictor. Aggregation may obscure predictive characteristics of individual nodes even when the original edge arrangement is better than a randomized one. Conversely, graph smoothing on original edges and graph smoothing on a random graph may both underperform raw features. These distinctions matter for selecting interpretable baselines under few training labels.
+
+We investigate this ambiguity using two complementary contrasts under shared splits. The first compares original-graph propagation to a graph-free representation. The second compares the same propagation to a degree-preserving rewired counterpart. In addition to reporting learned message-passing and walk-based pipelines, we hold the downstream logistic regression family and its regularization grid constant across input representations. We deliberately target a controlled diagnostic rather than maximizing a leaderboard score.
+
+The study addresses three questions:
+\begin{enumerate}
+\item \textbf{RQ1:} How do graph-free, topology-only, fusion and message-passing pipelines perform under a common budget of labeled training nodes?
+\item \textbf{RQ2:} Does the original edge arrangement improve prediction relative to a degree-preserving null, and is that effect distinct from the benefit over raw attributes?
+\item \textbf{RQ3:} How sensitive are these observations to training-label counts, propagation depth, null-graph realization and neural configurations?
+\end{enumerate}
+The contributions are an operational separation of two graph-utility contrasts in a same-classifier diagnostic, a paired analysis across contrasting graph domains, and an auditable implementation with saved predictions and split membership. Raw feature retention, fixed propagation, random walks and edge swaps are existing techniques, not claimed inventions. The controlled protocol is designed to make their interaction empirically interpretable.
+
+\section{Related work}
+\subsection{Graph representation learning}
+GCN \citep{kipf} uses symmetric normalized adjacency to mix node features before applying learned transformations. GraphSAGE \citep{hamilton} combines a neighborhood summary with a separate transformation of each node. DeepWalk \citep{perozzi} learns node representations from uniform random walks; node2vec \citep{grover} extends this idea with second-order transition biases. Our walk condition uses the neutral setting $p=q=1$, and therefore tests the uniform-walk case rather than biased node2vec or all graph embeddings. Simplified graph convolution (SGC) \citep{wu} decouples fixed propagation from classification. SIGN \citep{frasca} precomputes multiple graph filters; our simple concatenation of raw and diffused features is inspired by multi-scale representations but is not the SIGN neural architecture.
+
+\subsection{Evaluation and graph heterophily}
+\citet{shchur} demonstrated that changes in splitting and training procedures can materially affect GNN comparisons. More recently, \citet{luo} reported that tuning conventional GNNs can substantially change their relative standing. The NodeGround preprint \citep{nodeground} compares many more datasets and methods and explicitly studies workflow costs. In contrast, our scope is narrower: matched scarce-label partitions with a degree-controlled diagnostic and a consistent downstream classifier. We do not propose a replacement benchmark or claim comprehensive comparison against contemporary architectures.
+
+Heterophilous graphs complicate neighborhood averaging; separating ego features from neighbor information and using multiple scales can improve prediction \citep{zhu}. \citet{platonov} analyzed defects in widely used heterophily datasets and introduced alternatives, emphasizing that standard models should remain comparators. \citet{wang} provide a theoretical perspective on the joint roles of neighborhood patterns and degree. Consequently, edge homophily alone is not a complete measure of how useful propagation will be.
+
+Degree-preserving randomization is a standard network-analysis null model \citep{maslov}. Contemporary rewiring research also studies graph alterations as an improvement mechanism \citep{micheli}; in our work, edge swaps instead remove the identity of observed neighbors to provide a negative control. We do not optimize rewired edges for prediction, expose held-out labels to the operator, or identify a unique causal mechanism. This distinction motivates comparing both original-vs-null and original-vs-raw performance.
+
+\section{Methodology}
+\subsection{Task and graph operators}
+Let $G=(V,E)$ be a simple undirected graph, with $n=|V|$, adjacency $A$, node features $X\in\mathbb{R}^{n\times f}$, and class labels $y_i\in\{0,\ldots,c-1\}$ for labeled nodes. Set
+\begin{equation}
+P=\widetilde D^{-1/2}(A+I)\widetilde D^{-1/2},\qquad
+\widetilde D_{ii}=\sum_j(A+I)_{ij}.
+\end{equation}
+This symmetric propagation includes self-loops. Define $Q=D^{-1}A$ with zero rows for isolated nodes. Labels for nodes outside the training mask are not inputs to any predictor; full-graph topology and node attributes are visible in the transductive setting. Validation labels govern checkpoint/regularization selection and test labels are evaluated only after fitting and selection. This study does not evaluate inductive predictions on unseen nodes.
+
+The two-layer GCN logits are
+\begin{equation}
+L=P\,\mathrm{Dropout}(\mathrm{ReLU}(PXW_1+b_1))W_2+b_2.
+\end{equation}
+Because $X$ and $P$ are fixed, $PX$ is cached without modifying the formulation. For GraphSAGE, $H^{(k+1)}=\sigma(QH^{(k)}W_n^{(k)}+H^{(k)}W_r^{(k)}+b^{(k)})$ with a linear output layer; the root and neighborhood transforms are independently learned. We use full-batch mean aggregation, not GraphSAGE's original neighbor-sampling regime. The MLP applies two dense layers to $X$ without aggregation. Reference tests compare the GCN and GraphSAGE forward values and selected gradients to PyTorch Geometric layers with matched weights.
+
+\subsection{Degree-preserving control}
+For two undirected edges $(u,v)$ and $(w,z)$ with four distinct endpoints, we randomly choose an orientation and propose replacement edges $(u,z)$ and $(w,v)$. Reject the proposal if a new edge already exists. Each accepted swap preserves every node's degree and graph size, introduces no self-loops or duplicates, and changes the identity of neighbors. The primary control uses five accepted swaps per original edge, seed 42. The implementation verifies the degree sequence exactly. We repeat selected diagnostics at one and five accepted swaps per edge and use seed 43 for a second five-swap realization. Original-edge overlap is recorded. We make no claim that this finite swap chain samples uniformly from all graphs with the degree sequence.
+
+The corresponding symmetric operator $P_r$ uses the randomized adjacency and the same normalization rule. The original and rewired GCN use identical model specifications and train/validation/test labels. SGC applies $P^2 X$ or $P_r^2 X$ before logistic regression. Rewiring does not preserve communities, distances, edge label patterns or feature-neighbor correlations; the control therefore probes the aggregate utility of the original edge arrangement under a chosen prediction pipeline.
+
+\subsection{Separate contrasts for graph utility}
+Let $F_s(R)$ be held-out macro-F1 of logistic regression on representation $R$ in matched split $s$, with regularization selected only on its validation mask. Define
+\begin{align}
+ B_s &= F_s(P^2X)-F_s(X),\
+ E_s &= F_s(P^2X)-F_s(P_r^2X),\
+ C_s &= F_s([X\,|\,PX\,|\,P^2X])\notag\\
+     &\quad-F_s(P^2X).
+\end{align}
+$B_s$ quantifies net two-hop smoothing benefit over raw attributes. $E_s$ quantifies original-edge arrangement advantage over a degree-preserving control. $C_s$ describes the difference associated with retaining raw and one-hop information alongside two-hop features, but changes feature dimension as well. We report their paired differences in percentage points. Because each representation has its own validation-selected regularization within the same grid, contrasts characterize whole specified pipelines, not a fixed fitted coefficient vector. They are descriptive, not causal estimands or a formal randomization test. The contrast map jointly displays $B$ and $E$; it is calculated on held-out data for analysis, not used to choose a production model. A prospective application could instead use validation scores to choose representations.
+
+\section{Experimental design}
+\subsection{Datasets and label budget}
+Cora, CiteSeer and PubMed are obtained from the Planetoid repository \citep{yang}; Roman-empire and Amazon-ratings are from the new heterophilous graph collection \citep{platonov}. Table~\ref{tab:data} gives graph statistics from the loaded data, after deduplication and symmetrization. Label-based edge homophily is the fraction of edges joining two labeled nodes with the same class; it is a retrospective descriptor, not an input to training.
+\begin{table}[htbp]
+\centering
+\caption{Dataset statistics. $n_L$ denotes nodes with known labels. $h$ is edge homophily.}
+\label{tab:data}
+\scriptsize\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+Dataset & Nodes & $n_L$ & Edges & Features & Classes & $h$\\
+\midrule
+Cora & 2,708 & 2,708 & 5,278 & 1433 & 7 & 0.810 \\
+CiteSeer & 3,327 & 3,312 & 4,552 & 3703 & 6 & 0.738 \\
+PubMed & 19,717 & 19,717 & 44,324 & 500 & 3 & 0.802 \\
+Roman-empire & 22,662 & 22,662 & 32,927 & 300 & 18 & 0.047 \\
+Amazon-ratings & 24,492 & 24,492 & 93,050 & 300 & 5 & 0.380 \\
+\bottomrule
+\end{tabular}
+\end{table}
+The Planetoid reader pads 15 missing CiteSeer indices with zero-valued label vectors; taking an argmax would make them look like class zero. We exclude these indices from supervised partitions using official raw test IDs and the number of rows of the original label file. Nodes remain available to unlabeled propagation. A preliminary CiteSeer execution made before this data-provenance check was invalidated and replaced in full. The other two Planetoid graphs contain no corresponding gaps or zero-label rows.
+
+For each graph, five partitions are generated with seeds 2027--2031. From eligible nodes, we reserve 500 random validation and 1,000 random test nodes. From the remainder choose 20 training nodes per class without replacement. All pipelines share masks within each partition; remaining nodes can contribute unlabeled structure and attributes. The validation and test distributions are not artificially class-balanced. On the five graphs this uses 140, 120, 60, 360 and 100 training nodes, respectively. The secondary label-budget analysis uses 5, 20 and 50 nodes per class on the first three partitions; training sets are nested and held-out nodes are identical across budgets. These are custom low-label partitions, not the canonical Planetoid or official heterophily splits.
+
+\subsection{Predictors and selection}
+The main experiment compares ten explicitly configured models or controls. Feature logistic regression uses a training-fitted standard scaler, inverse regularization strength $C=1$ and up to 2,000 optimizer iterations. Feature-RF uses 150 trees with maximum depth 20. GCN, GraphSAGE and MLP use width 32, dropout 0.5, Adam with learning rate 0.01 and weight decay 0.0005, up to 150 epochs, and restore the minimum validation cross-entropy checkpoint with patience 20. Model seed 42 is held fixed across the primary split repetitions. SGC-LogReg uses two propagation steps and the same logistic regression. The GCN-Rewired and SGC-Rewired controls use the same configurations on swapped edges.
+
+Walk-RF uses neutral walks ($p=q=1$), five walks per node of length at most 20 nodes, skip-gram with 64 dimensions, window size 10, five negative samples, three epochs and one worker. Unconnected nodes get zero embeddings. Walks and embeddings are learned once per dataset with a fixed seed without labels, cached, and reused across partitions. Fusion-RF concatenates these embeddings and raw features and uses the same forest configuration. This separates topology-only random walks from joint access to attributes and topology, without implying competitive tuning of the broader family of embeddings.
+
+The exploratory same-classifier diagnostic compares $X$, $PX$, $P^2X$, their concatenation, and the three rewired two-hop conditions described above. Each uses a standard scaler fitted on the training data and a logistic regression grid $C\in\{0.01,0.1,1,10\}$, selecting the maximum validation macro-F1 (ties choose smaller $C$). No test predictions are generated for losing candidates. In the exploratory neural sensitivity check, MLP, GCN and GraphSAGE are repeated on the first three splits using seed 43 with fixed hyperparameters and using seed 42 with dropout 0.25 and learning rate 0.005. The primary configurations are unchanged; this is not a full tuning grid and no test-based selection is made.
+
+\subsection{Metrics and reproducibility}
+We report macro-averaged F1 as the primary metric, including all classes, with zero assigned when a class has undefined F1. Accuracy is secondary. For classes $k=1,\ldots,c$,
+\begin{equation}
+\mathrm{MacroF1}=\frac{1}{c}\sum_{k=1}^c\frac{2\mathrm{TP}_k}{2\mathrm{TP}_k+\mathrm{FP}_k+\mathrm{FN}_k}.
+\end{equation}
+Scores are means with sample standard deviations across paired masks. Differences are calculated within split. The data partitions overlap across repetitions; they are not independent draws of graphs. With five graph domains and correlated splits, we refrain from null-hypothesis significance tests, broad performance rankings or claims of equivalence from small differences.
+
+The experiment includes 250 primary model/split evaluations, 90 additional label-budget evaluations, 175 validation-selected representation/split evaluations (four candidate fits each), and 90 alternative neural profile evaluations. All 605 records retain test predictions and truth, exact mask indices and metric values; the diagnostic includes validation candidate scores. The primary Cora experiment was independently rerun, reproducing all 50 prediction arrays exactly. Tests independently recomputed held-out metrics and matched splits for every record. The pinned environment includes Python 3.12, PyTorch 2.5.0 CPU, PyTorch Geometric 2.6.1, NumPy 1.26.4, SciPy 1.12.0, Gensim 4.3.3 and scikit-learn 1.5.2. The saved data hashes identify the exact source files. Concurrent-process timings are retained for traceability but not interpreted as fair computational resource comparisons.
+
+
+\subsection{Retrospective validation-only representation selection}
+To illustrate how the diagnostic could inform representation choice, we reanalyze the four existing original-graph or raw representations (Raw, Hop1, Hop2 and Concat). Each representation has already been fitted with the regularization value maximizing validation macro-F1. Within each dataset and split, we select the representation by its saved validation macro-F1, breaking exact ties in the fixed order Raw, Hop1, Hop2, Concat. We then use its already-saved held-out score and compare it with the independently validation-tuned Raw pipeline on the same split. This is a retrospective workflow illustration across 25 existing cases, not a prespecified evaluation, new training run, or independent test of generalization. Test scores do not enter the selection rule, but they were examined in the wider study.
+
+\subsection{Generative AI assistance}
+ChatGPT assisted with experimental redesign, implementation and testing of the analysis scripts, interpretation of measured outputs, and manuscript drafting and revision. The reported empirical values derive from executed experiments and saved records. Before submission, all named authors must independently verify the protocol, code, results, interpretation and final manuscript and accept responsibility. Any additional AI tools used by the authors must be disclosed accurately.
+
+\section{Results}
+\subsection{RQ1: Input sources and message passing}
+Table~\ref{tab:main} summarizes primary macro-F1. GCN has the highest mean among the locked configurations on all three citation graphs. Its margin over the graph-free MLP is 26.4, 12.0 and 6.5 percentage points on Cora, CiteSeer and PubMed, respectively; the difference is positive in all five matched splits of each graph. GraphSAGE approaches those GCN results on citation networks, and yields the highest mean on Roman-empire (46.7\%), where GCN and SGC obtain 23.2\% and 23.8\%. These findings qualify any claim that message passing is universally useful or harmful under heterophily. Amazon-ratings is difficult for the evaluated low-label configurations: the largest mean is 21.4\% (Walk-RF), almost tied with SGC (21.3\%). This is neither evidence of equivalence nor an algorithm ranking beyond these masks and configurations.
+\begin{table}[htbp]
+\centering
+\caption{Primary macro-F1 (\%): mean (sample SD), five matched partitions per dataset with 20 training labels/class. Larger is better; no significance ranking is implied.}
+\label{tab:main}
+\scriptsize\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{lrrrrr}
+\toprule
+Model & Cora & CiteSeer & PubMed & Roman-empire & Amazon-ratings\\
+\midrule
+Features-LogReg & 47.7 (1.9) & 50.2 (2.0) & 65.3 (2.2) & 39.2 (1.0) & 19.5 (1.4) \\
+Features-RF & 56.6 (2.0) & 56.0 (3.3) & 68.9 (2.7) & 40.3 (1.5) & 19.0 (0.8) \\
+MLP & 51.3 (1.3) & 52.8 (3.0) & 70.2 (1.5) & 40.8 (1.6) & 17.2 (1.8) \\
+GCN & 77.7 (1.9) & 64.8 (1.2) & 76.6 (2.2) & 23.2 (1.9) & 19.5 (1.3) \\
+GraphSAGE & 75.8 (1.3) & 61.4 (1.6) & 74.2 (1.9) & 46.7 (2.0) & 18.5 (1.2) \\
+SGC-LogReg & 66.6 (2.2) & 47.0 (3.3) & 75.2 (2.4) & 23.8 (1.7) & 21.3 (2.0) \\
+Walk-RF & 68.9 (2.6) & 47.0 (1.5) & 69.8 (1.1) & 5.3 (0.8) & 21.4 (1.5) \\
+Fusion-RF & 71.1 (1.4) & 53.1 (1.1) & 75.7 (2.7) & 40.6 (1.2) & 19.3 (1.4) \\
+GCN-Rewired & 26.6 (1.0) & 24.4 (3.9) & 56.4 (1.1) & 23.7 (0.8) & 15.0 (4.0) \\
+SGC-Rewired & 18.3 (0.9) & 19.0 (1.7) & 48.6 (2.9) & 23.5 (1.1) & 18.3 (0.8) \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{main_macro_f1.pdf}
+\caption{Per-split primary macro-F1 (small dots) and paired-mask mean plus/minus sample SD (larger markers). Rewired controls preserve degrees. Colors group related predictor families.}
+\label{fig:primary}
+\end{figure}
+
+On Cora, both walks alone (68.9\%) and their fusion with attributes (71.1\%) exceed the feature-only forest (56.6\%). The paired fusion advantage is 14.5 points (five of five positive). In PubMed, adding walks to features raises the forest score from 68.9\% to 75.7\%, a paired mean advantage of 6.8 points (five of five positive), whereas GCN achieves 76.6\%. This small gap should not be described as statistical equivalence. In contrast, CiteSeer fusion loses 2.9 points relative to Features-RF, and on Roman-empire a walk-only forest achieves just 5.3\% macro-F1, while the feature-only forest achieves 40.3\%. Thus topology-only embeddings may discard important input information, and even concatenation need not improve a finite-label classifier.
+
+\subsection{RQ2: Original edges versus a degree-preserving null}
+Relative to rewired GCN, original-graph GCN improves macro-F1 by mean 51.2, 40.4, and 20.2 points on Cora, CiteSeer and PubMed, respectively, positive in each of the five matched splits. SGC shows corresponding original-vs-rewired advantages of 48.2, 28.0 and 26.6 points. Degree preservation rules out a change in degree sequence as the sole explanation of these within-pipeline differences, but cannot identify which changed structural property matters. Amazon-ratings shows smaller positive GCN and SGC contrasts (4.4 and 3.0 points). Roman-empire exhibits a near-zero GCN contrast (-0.5 points) and SGC contrast (+0.3 points). The latter two do not demonstrate that the graph lacks signal: GraphSAGE's separate root transformation and learned neighbor weights perform substantially better, and the two-hop averaging diagnostic is limited to one propagation operator.
+
+\begin{table}[htbp]
+\centering
+\caption{Validation-selected logistic regression diagnostic, macro-F1 in percent (mean and sample SD over five masks). Rewire1 and Rewire5 indicate accepted swaps per edge; s42 and s43 are graph-randomization seeds.}
+\label{tab:diag}
+\scriptsize\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{lrrrrr}
+\toprule
+Representation & Cora & CiteSeer & PubMed & Roman-empire & Amazon-ratings\\
+\midrule
+Raw & 50.7 (2.3) & 50.7 (1.9) & 66.1 (2.7) & 39.1 (0.6) & 19.7 (1.0) \\
+Hop1 & 67.6 (2.5) & 56.6 (3.3) & 69.0 (2.1) & 24.0 (2.1) & 20.7 (0.8) \\
+Hop2 & 67.6 (2.0) & 47.2 (3.2) & 75.1 (2.3) & 24.1 (1.8) & 21.5 (2.0) \\
+Concat & 69.5 (1.7) & 48.8 (3.5) & 73.0 (2.7) & 44.6 (1.2) & 20.6 (1.9) \\
+Rewire1-s42 & 20.8 (1.4) & 19.2 (1.7) & 54.3 (2.7) & 22.8 (0.4) & 18.5 (0.5) \\
+Rewire5-s42 & 18.4 (0.8) & 18.7 (1.6) & 49.2 (2.6) & 23.7 (1.3) & 18.3 (0.8) \\
+Rewire5-s43 & 16.8 (0.9) & 18.5 (2.7) & 49.3 (1.9) & 23.2 (0.4) & 17.3 (1.0) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:diag} holds the downstream classifier family and regularization search grid constant. Figure~\ref{fig:contrast} and Table~\ref{tab:contrasts} jointly display two-hop graph benefit $B$ and edge-arrangement contrast $E$ relative to the five-swap seed-42 null. In Cora and PubMed, both contrasts are positive on all five masks: fixed two-hop processing improves upon raw features and upon scrambled connections. CiteSeer illustrates why these contrasts are not interchangeable. Its two-hop representation is lower than raw attributes by 3.4 points on average (better in only one split), while exceeding its rewired counterpart by 28.5 points (positive in all five). One-hop propagation yields 56.6\%, compared with 50.7\% for raw features and 47.2\% for two-hop features. Thus a graph can contain useful arrangement information, yet a particular propagation depth can produce a worse classifier than using attributes alone.
+
+Roman-empire exposes a second failure mode. Two-hop processing is 15.0 points worse than raw features in every split, and its arrangement contrast is 0.4 points on average with mixed directions. Concatenating the raw, one-hop and two-hop vectors instead achieves 44.6\%, 5.5 points above raw features in all five splits. This is compatible with the importance of retaining ego information discussed by \citet{zhu}; the observed difference also changes feature dimension, so it does not isolate a unique mechanism. Amazon-ratings has modest and variable benefit over raw features (1.8 points; positive in four of five splits) but more consistent original-edge advantage (3.2 points; positive in all five).
+
+\begin{table}[htbp]
+\centering
+\caption{Paired diagnostic contrasts (percentage points; mean and sample SD across five splits). $B$: Hop2 minus Raw; $E$: Hop2 minus Rewire5-s42; $C$: Concat minus Hop2.}
+\label{tab:contrasts}
+\begin{tabular}{lrrr}
+\toprule
+Dataset & $B$ & $E$ & $C$\\
+\midrule
+Cora & +16.8 (2.5) & +49.1 (1.9) & +1.9 (0.8) \\
+CiteSeer & -3.4 (4.3) & +28.5 (4.7) & +1.6 (0.9) \\
+PubMed & +9.0 (2.7) & +25.9 (2.4) & -2.1 (1.1) \\
+Roman-empire & -15.0 (1.8) & +0.4 (2.1) & +20.5 (1.0) \\
+Amazon-ratings & +1.8 (2.2) & +3.2 (1.7) & -0.8 (1.8) \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.91\textwidth]{contrast_map.pdf}
+\caption{Two-contrast graph-utility map from validation-selected logistic regression. Each faint dot is a paired split; markers and bars show mean and sample SD. The dashed reference axes represent no observed advantage. CiteSeer shows edge-arrangement advantage despite negative mean net two-hop graph benefit. Roman-empire exhibits negative two-hop benefit and a near-zero mean arrangement contrast.}
+\label{fig:contrast}
+\end{figure}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{diagnostic.pdf}
+\caption{Diagnostic by propagation depth, raw-feature retention and degree-preserving randomization. The asterisk denotes the second five-swap null realization (seed 43). Bars show means, error bars sample SD.}
+\label{fig:diagnostic}
+\end{figure}
+The finite randomization control substantially reduces overlap with original edges: after one accepted swap per edge, approximately one seventh of original edges remain; after five swaps, the overlap is at most 1.1\% across the five graphs and both seeds. The additional seed-43 condition yields similar qualitative patterns in all graphs; it does not constitute a sampling distribution over all degree-preserving graphs. Figure~\ref{fig:diagnostic} emphasizes that one-step, two-step and concatenated representations are different predictors rather than a single measure of graph quality.
+
+\subsection{RQ3: Label budget and neural robustness}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{label_budget.pdf}
+\caption{Matched nested training-label budgets (5, 20 and 50 per class) using the same first three masks per dataset. Mean and sample SD across three splits. The 20-label means in this figure use those same three splits, not all five main splits.}
+\label{fig:budget}
+\end{figure}
+The nested sensitivity experiment (Fig.~\ref{fig:budget}) shows that increasing the training budget generally improves the three examined model families, but magnitudes vary. On Cora, GCN rises from 64.6\% at five labels to 82.2\% at 50, while MLP rises from 36.5\% to 60.9\%. In Roman-empire, MLP increases from 31.0\% to 45.6\% and GCN from 15.6\% to 30.6\%; the feature-only MLP remains stronger than GCN at each matched budget. Despite increasing the number of training labels, all three Amazon-ratings models remain below 24\% macro-F1 at 50 labels/class. These comparisons characterize the selected label budgets rather than sample-efficiency curves under arbitrary supervision.
+
+Table~\ref{tab:robust} reports the mean paired macro-F1 change from the original neural configuration when either the optimizer initialization/dropout seed or a joint dropout/learning-rate profile is changed. Alternative configurations are diagnostic, not chosen for the primary table. The joint alternative hyperparameter setting changes each dataset/model mean by less than 2.5 points in absolute value. Seed 43 has a larger effect on Amazon-ratings: GCN loses 5.2 points on average and 12.9 points on one split, and MLP loses 3.7 points on average. Elsewhere, mean seed-induced differences are at most 1.6 points in absolute value. These observations caution against overinterpreting small between-model gaps, especially on Amazon-ratings. A single alternate profile and initialization do not constitute complete tuning, and the model ordering must be interpreted accordingly.
+
+\begin{table}[htbp]
+\centering
+\caption{Neural robustness: mean paired change in macro-F1 (percentage points), compared to the locked setting, on the first three splits. Seed43 changes only the model seed; alt uses dropout 0.25 and learning rate 0.005.}
+\label{tab:robust}
+\scriptsize\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{llrrrrr}
+\toprule
+Model & Profile & Cora & CiteSeer & PubMed & Roman-empire & Amazon-ratings\\
+\midrule
+MLP & seed43 & +1.6 & +0.8 & +0.3 & -0.2 & -3.7 \\
+MLP & alt & -1.1 & -0.8 & -0.2 & -0.3 & +0.2 \\
+GCN & seed43 & -0.3 & +0.9 & +0.9 & -0.2 & -5.2 \\
+GCN & alt & +0.1 & -0.6 & -0.3 & -0.1 & -1.2 \\
+GraphSAGE & seed43 & +0.1 & +0.4 & +0.3 & -0.7 & -1.3 \\
+GraphSAGE & alt & -0.8 & -2.4 & -0.6 & -0.1 & -1.3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Representation choice using validation scores}
+Table~\ref{tab:selection} illustrates validation-guided representation choice on the saved diagnostic runs. The rule selects Hop1 on every CiteSeer split and Concat on every Roman-empire split, yielding mean held-out advantages over the validation-tuned raw-feature predictor of 6.0 and 5.5 points, respectively. The chosen representations improve over Raw in 23 of 25 cases and tie it in the two remaining cases, both on Amazon-ratings where Raw itself is selected. These are descriptive results from the previously evaluated masks: the selection rule was defined retrospectively and the cases are not independent external evaluations. The table demonstrates how to operationalize a choice among candidate representations without using full-label homophily or consulting test scores at the selection step; it does not establish performance on future graphs.
+
+\begin{table}[htbp]
+\centering
+\caption{Retrospective validation-only representation selection from existing diagnostic runs. Selection counts follow Raw/Hop1/Hop2/Concat, and G/T/L counts are gains, ties and losses against Raw on the same test mask. Test macro-F1 and paired differences are expressed as mean (sample SD) in percent and percentage points, respectively; five cases per dataset.}
+\label{tab:selection}
+\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrr}
+\toprule
+Dataset & Selections & Test F1 & $\Delta$ vs. Raw & G/T/L\\
+\midrule
+Cora & 0/1/0/4 & 69.3 (1.3) & +18.5 (2.2) & 5/0/0 \\
+CiteSeer & 0/5/0/0 & 56.6 (3.3) & +6.0 (2.1) & 5/0/0 \\
+PubMed & 0/0/5/0 & 75.1 (2.3) & +9.0 (2.7) & 5/0/0 \\
+Roman-empire & 0/0/0/5 & 44.6 (1.2) & +5.5 (1.5) & 5/0/0 \\
+Amazon-ratings & 2/1/1/1 & 21.1 (1.6) & +1.4 (1.6) & 3/2/0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Discussion}
+\subsection{What the controlled comparisons establish}
+The strongest observation is not a new universal winner. Rather, two conceptually distinct questions that are often conflated yield empirically different answers even with the same training mask and classifier: whether observed edges are preferable to random degree-preserving neighbors, and whether a given propagation operator provides useful net benefit relative to raw attributes. For citation graphs the original-edge arrangement is consistently helpful in comparison to shuffled edges. However, CiteSeer shows that beneficial arrangement alone does not guarantee that repeated smoothing will exceed the attributes-only baseline. Roman-empire further demonstrates that a near-zero arrangement contrast for symmetric two-hop smoothing does not rule out benefit from architectures that handle individual node features differently.
+
+This has concrete implications for empirical node classification. In a label-scarce setting, compare at least a feature-only predictor, a graph-filtered predictor, and a degree-preserved negative control before attributing improvements to graph structure. Retaining raw features alongside aggregated signals provides a useful alternative when symmetric smoothing performs poorly, but must be evaluated rather than assumed beneficial. Choosing graph depth or model family using a validation set is preferable to interpreting retrospective full-label homophily as a selection criterion. The control is computationally simple to specify, although its workflow cost has not been benchmarked here.
+
+For empirical graph mining, the two contrasts answer different questions: the negative control measures dependence on the observed arrangement under a given pipeline, whereas the graph-free control measures whether the pipeline is preferable to ignoring edges. The representation-choice illustration shows how the descriptive diagnostic can motivate a separate validation-based decision without interpreting test contrasts as operational selection criteria.
+
+\subsection{Limitations and threats to validity}
+The five selected datasets and the custom random splits do not support conclusions for all graphs or official benchmark leaderboards. The primary methods have fixed configurations; different normalizers, dropout, nonlinearities, walk biases, embedding dimensionality, classifiers and stronger contemporary GNNs may change rankings. The two alternative neural profiles examine only limited configuration/seed variation. All model seeds except the robustness profile and all walk embeddings are fixed, so the primary standard deviations reflect partitions, not a comprehensive decomposition of optimizer variance.
+
+Validation labels (500 per graph) are separate from training, but validation is much larger than the training set in several conditions. Consequently the protocol models scarcity of supervised fitting labels while assuming access to a fixed validation set, not scarcity of all available annotated labels. Repeated splits may overlap, and class imbalance and difficulty differ across datasets. Edge homophily is correlated with multiple graph properties and is computed with known labels only after the fact. Degree-controlled rewiring can change connectivity, spectral properties and feature-label neighborhood dependence; the difference does not uniquely quantify homophily or community signal. The alternate realization is limited to two randomization seeds, and no uniform-null convergence proof is provided.
+
+The study is transductive and uses full-batch learned models and cached graph representations, not neighbor-sampling or unseen-node evaluation. We cannot claim relative resource efficiency, scalability, superiority on hardware-limited devices, or equivalence of similarly scoring pipelines: concurrent runtime logs are not controlled serial measurements. Prospective evaluation with more graphs, multiple embedding seeds, systematic capacity-matched tuning, more diverse heterophily-specialized baselines and serial resource profiling would strengthen generality. The validation-selected linear diagnostic mitigates some but not all hyperparameter confounds. The retrospective representation-choice illustration requires a prospectively specified evaluation on unseen graphs before it can support deployment recommendations.
+
+\section{Conclusion}
+The paired experiments distinguish two-hop propagation benefit over node attributes from edge-arrangement advantage over a degree-preserving randomized graph. CiteSeer exhibits positive arrangement advantage despite negative mean two-hop benefit, while Roman-empire benefits from retaining raw features rather than replacing them by smoothed vectors. The retrospective representation-choice illustration suggests how matched validation scores can guide candidate selection, subject to independent prospective validation. For graph mining, the central contribution is a reproducible evaluation diagnostic combining graph-free, fixed-filter and degree-controlled negative comparisons rather than a new architecture or a universal model ranking.
+
+\section*{Declarations}
+\textbf{Funding:} Pending verification by the named authors.
+
+\textbf{Competing interests:} Pending verification by the named authors.
+
+\textbf{Author contributions:} Pending confirmation of authorship, order and actual contributions by all named authors.
+
+\textbf{Data availability:} The source citation graphs are available from \url{https://github.com/kimiyoung/planetoid}; the two additional graphs from \url{https://github.com/yandex-research/heterophilous-graphs}. Raw benchmark files are retrieved from the upstream repositories rather than redistributed in the artifact.
+
+\textbf{Code availability:} The companion artifact contains executable code, checksums, split indices, predictions and aggregation scripts. The supplied selection script and CSVs reproduce Table~\ref{tab:selection}. The verified public artifact URL and version must be inserted before submission.
+
+\clearpage
+\appendix
+\section{Primary accuracy}
+\begin{table}[!ht]
+\centering
+\caption{Primary accuracy (\%): mean (sample SD) across five matched splits. Macro-F1 is the primary measure.}
+\label{tab:acc}
+\scriptsize\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{lrrrrr}
+\toprule
+Model & Cora & CiteSeer & PubMed & Roman-empire & Amazon-ratings\\
+\midrule
+Features-LogReg & 48.6 (2.5) & 52.5 (2.1) & 65.1 (1.9) & 44.0 (2.0) & 21.8 (1.8) \\
+Features-RF & 58.6 (1.5) & 59.4 (3.1) & 68.1 (2.8) & 46.6 (1.1) & 22.3 (1.3) \\
+MLP & 51.7 (1.3) & 55.3 (3.5) & 69.8 (1.2) & 46.3 (2.3) & 21.6 (3.9) \\
+GCN & 78.5 (2.1) & 68.3 (1.7) & 76.6 (2.0) & 24.6 (1.6) & 25.1 (2.3) \\
+GraphSAGE & 75.7 (0.9) & 64.9 (2.2) & 74.2 (2.0) & 52.5 (2.1) & 23.6 (2.6) \\
+SGC-LogReg & 67.3 (2.1) & 50.6 (2.2) & 75.3 (2.1) & 25.7 (1.2) & 24.4 (2.4) \\
+Walk-RF & 69.5 (2.8) & 49.7 (2.1) & 70.9 (1.0) & 6.2 (1.0) & 25.0 (1.6) \\
+Fusion-RF & 72.2 (1.4) & 56.4 (1.7) & 76.0 (2.6) & 46.9 (1.9) & 22.3 (1.9) \\
+GCN-Rewired & 27.2 (1.5) & 29.2 (2.1) & 56.4 (1.1) & 28.1 (2.0) & 26.6 (6.2) \\
+SGC-Rewired & 19.2 (1.1) & 20.5 (1.4) & 48.8 (2.7) & 26.4 (1.0) & 20.7 (1.2) \\
+\bottomrule
+\end{tabular}
+\end{table}
+Full run-level macro-F1, accuracy, checkpoint and validation-candidate scores, label budgets, paired contrasts, and split membership are available in the accompanying artifact. 
+
+\begin{thebibliography}{99}
+\bibitem[Frasca et~al.(2020)]{frasca} Frasca F, Rossi E, Eynard D, Chamberlain B, Bronstein M, Monti F (2020) SIGN: Scalable Inception Graph Neural Networks. arXiv:2004.11198. \url{https://arxiv.org/abs/2004.11198}
+\bibitem[Grover and Leskovec(2016)]{grover} Grover A, Leskovec J (2016) node2vec: Scalable feature learning for networks. In: Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining, pp 855--864. \url{https://doi.org/10.1145/2939672.2939754}
+\bibitem[Hamilton et~al.(2017)]{hamilton} Hamilton WL, Ying R, Leskovec J (2017) Inductive representation learning on large graphs. Advances in Neural Information Processing Systems 30. \url{https://arxiv.org/abs/1706.02216}
+\bibitem[Kipf and Welling(2017)]{kipf} Kipf TN, Welling M (2017) Semi-supervised classification with graph convolutional networks. International Conference on Learning Representations. \url{https://arxiv.org/abs/1609.02907}
+\bibitem[Lee et~al.(2026)]{nodeground} Lee J, Lee D, Jeong M, Yoo J (2026) NodeGround: A node classification benchmark in the graph foundation model era. Preprint, arXiv:2609.39673. \url{https://arxiv.org/abs/2609.39673}
+\bibitem[Luo et~al.(2024)]{luo} Luo Y, Shi L, Wu X-M (2024) Classic GNNs are strong baselines: Reassessing GNNs for node classification. Advances in Neural Information Processing Systems 37. \url{https://doi.org/10.52202/079017-3098}
+\bibitem[Maslov and Sneppen(2002)]{maslov} Maslov S, Sneppen K (2002) Specificity and stability in topology of protein networks. Science 296(5569):910--913. \url{https://doi.org/10.1126/science.1065103}
+\bibitem[Micheli and Tortorella(2025)]{micheli} Micheli A, Tortorella D (2025) An empirical evaluation of rewiring approaches in graph neural networks. Pattern Recognition Letters 196:134--141. \url{https://doi.org/10.1016/j.patrec.2025.05.021}
+\bibitem[Perozzi et~al.(2014)]{perozzi} Perozzi B, Al-Rfou R, Skiena S (2014) DeepWalk: Online learning of social representations. In: Proceedings of the 20th ACM SIGKDD International Conference on Knowledge Discovery and Data Mining, pp 701--710. \url{https://doi.org/10.1145/2623330.2623732}
+\bibitem[Platonov et~al.(2023)]{platonov} Platonov O, Kuznedelev D, Diskin M, Babenko A, Prokhorenkova L (2023) A critical look at the evaluation of GNNs under heterophily: Are we really making progress? International Conference on Learning Representations. \url{https://arxiv.org/abs/2302.11640}
+\bibitem[Shchur et~al.(2018)]{shchur} Shchur O, Mumme M, Bojchevski A, G\"unnemann S (2018) Pitfalls of graph neural network evaluation. Preprint, arXiv:1811.05868. \url{https://arxiv.org/abs/1811.05868}
+\bibitem[Wang et~al.(2024)]{wang} Wang J, Guo Y, Yang L, Wang Y (2024) Understanding heterophily for graph neural networks. Preprint, arXiv:2401.09125. \url{https://arxiv.org/abs/2401.09125}
+\bibitem[Wu et~al.(2019)]{wu} Wu F, Souza A, Zhang T, Fifty C, Yu T, Weinberger KQ (2019) Simplifying graph convolutional networks. Proceedings of the 36th International Conference on Machine Learning, PMLR 97:6861--6871. \url{https://proceedings.mlr.press/v97/wu19e.html}
+\bibitem[Yang et~al.(2016)]{yang} Yang Z, Cohen W, Salakhutdinov R (2016) Revisiting semi-supervised learning with graph embeddings. Proceedings of the 33rd International Conference on Machine Learning, PMLR 48:40--48. \url{https://proceedings.mlr.press/v48/yanga16.html}
+\bibitem[Zhu et~al.(2020)]{zhu} Zhu J, Yan Y, Zhao L, Heimann M, Akoglu L, Koutra D (2020) Beyond homophily in graph neural networks: Current limitations and effective designs. Advances in Neural Information Processing Systems 33. \url{https://arxiv.org/abs/2006.11468}
+\end{thebibliography}
+\end{document}

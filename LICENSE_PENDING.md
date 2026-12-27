@@ -1,0 +1,3 @@
+# Licensing and attribution
+
+This repository contains an in-development research artifact shared at the repository owner's request. The author list, contributor permissions, and redistribution terms for the newly contributed materials have not been independently confirmed; no new open-source license or sole-author claim is being asserted. Upstream datasets and the journal's typesetting template remain subject to their own licenses. Dataset bytes and Springer class files are not redistributed here. See the data provenance and attribution notes in docs/. Contact the repository owner before redistributing or relicensing.

@@ -1,0 +1,168 @@
+{
+  "Amazon-ratings": [
+    {
+      "relative_path": "Amazon-ratings/amazon_ratings/raw/amazon_ratings.npz",
+      "url": "https://raw.githubusercontent.com/yandex-research/heterophilous-graphs/a431395582e929d88271309716bea4fe24ce6318/data/amazon_ratings.npz",
+      "sha256": "4c3a3e3b9d9f6cba0fede4625a00aad8c5721c1a36ed771367f446763241c7dd",
+      "git_blob_sha": "29647a8b0ff0ef856d73d683a8c3595bd5efbd38"
+    }
+  ],
+  "PubMed": [
+    {
+      "relative_path": "PubMed/PubMed/raw/ind.pubmed.allx",
+      "url": "https://raw.githubusercontent.com/kimiyoung/planetoid/af6abf468a772cc055bec88c52e4d6f51b7c37e3/data/ind.pubmed.allx",
+      "sha256": "508e538e2abdccdd54c4d3e9f49d638b4af7107d85845f66ddea5a5152658b7e",
+      "git_blob_sha": "3b86bccf08111c37c632a9dd8ab63db25ea76361"
+    },
+    {
+      "relative_path": "PubMed/PubMed/raw/ind.pubmed.ally",
+      "url": "https://raw.githubusercontent.com/kimiyoung/planetoid/af6abf468a772cc055bec88c52e4d6f51b7c37e3/data/ind.pubmed.ally",
+      "sha256": "0c37bbe3b5014ec365e9d393cf4791925e5ed94fb194305d74f064a8d7b50f0e",
+      "git_blob_sha": "4c8bcdc80882dd225fe4dd4fafd723baa616ac97"
+    },
+    {
+      "relative_path": "PubMed/PubMed/raw/ind.pubmed.graph",
+      "url": "https://raw.githubusercontent.com/kimiyoung/planetoid/af6abf468a772cc055bec88c52e4d6f51b7c37e3/data/ind.pubmed.graph",
+      "sha256": "5b89f0036ca22909471f1e6558eb42fa06e0c730a577bde5b058b40638f81dc9",
+      "git_blob_sha": "76eb87e628a6b9d43fc31ea42c8c6c8f3e52b404"
+    },
+    {
+      "relative_path": "PubMed/PubMed/raw/ind.pubmed.test.index",
+      "url": "https://raw.githubusercontent.com/kimiyoung/planetoid/af6abf468a772cc055bec88c52e4d6f51b7c37e3/data/ind.pubmed.test.index",
+      "sha256": "b101d421688bbaecbd82e8a18f1e282378d6830f3a37666f28ebc47f844341b5",
+      "git_blob_sha": "41f6befcb7750cc4858cb852f2b349a9598cb2f4"
+    },
+    {
+      "relative_path": "PubMed/PubMed/raw/ind.pubmed.tx",
+      "url": "https://raw.githubusercontent.com/kimiyoung/planetoid/af6abf468a772cc055bec88c52e4d6f51b7c37e3/data/ind.pubmed.tx",
+      "sha256": "4eb5f5d0f30f26497eb0ac6ac9719d09c67e284f1ed0385c93f3ef27a671da3d",
+      "git_blob_sha": "eee4f3c988fde0da87a9ec7b01ca5e7863c1b1f1"
+    },
+    {
+      "relative_path": "PubMed/PubMed/raw/ind.pubmed.ty",
+      "url": "https://raw.githubusercontent.com/kimiyoung/planetoid/af6abf468a772cc055bec88c52e4d6f51b7c37e3/data/ind.pubmed.ty",
+      "sha256": "ee2e0d4819d9fbcc403689c3bf2e49face401b605932f093bc58ab6461130fdd",
+      "git_blob_sha": "225a0bb9bb6430e3925d04688daf6a0da964c07a"
+    },
+    {
+      "relative_path": "PubMed/PubMed/raw/ind.pubmed.x",
+      "url": "https://raw.githubusercontent.com/kimiyoung/planetoid/af6abf468a772cc055bec88c52e4d6f51b7c37e3/data/ind.pubmed.x",
+      "sha256": "fbe9cb5c47200d1b7769a26e579be3b7130b556831f9d850e77c4c74f2599b33",
+      "git_blob_sha": "16c0eca8d2b3297014ff80327416f9332eda10d7"
+    },
+    {
+      "relative_path": "PubMed/PubMed/raw/ind.pubmed.y",
+      "url": "https://raw.githubusercontent.com/kimiyoung/planetoid/af6abf468a772cc055bec88c52e4d6f51b7c37e3/data/ind.pubmed.y",
+      "sha256": "e6c807633307a07ed659249006536a147c7999c797f11a2560752990181b41b3",
+      "git_blob_sha": "e86670576c85340eeb2271b3c918bfa89322b2cf"
+    }
+  ],
+  "CiteSeer": [
+    {
+      "relative_path": "CiteSeer/CiteSeer/raw/ind.citeseer.allx",
+      "url": "https://raw.githubusercontent.com/kimiyoung/planetoid/af6abf468a772cc055bec88c52e4d6f51b7c37e3/data/ind.citeseer.allx",
+      "sha256": "2ac30345d95c9ec933a817ee0bdd6a5f077f8c184a20e696910192d534414668",
+      "git_blob_sha": "592091071ac35b78599c722d0e60b1c655711728"
+    },
+    {
+      "relative_path": "CiteSeer/CiteSeer/raw/ind.citeseer.ally",
+      "url": "https://raw.githubusercontent.com/kimiyoung/planetoid/af6abf468a772cc055bec88c52e4d6f51b7c37e3/data/ind.citeseer.ally",
+      "sha256": "f704b2d986dde6c2669934de1f3ae5696a6cf9455c0f6b2646a2d135ea0a1c95",
+      "git_blob_sha": "7503f81a0b6ac1cc21cb5a97073542a6b1dfe99c"
+    },
+    {
+      "relative_path": "CiteSeer/CiteSeer/raw/ind.citeseer.graph",
+      "url": "https://raw.githubusercontent.com/kimiyoung/planetoid/af6abf468a772cc055bec88c52e4d6f51b7c37e3/data/ind.citeseer.graph",
+      "sha256": "d79a4ef9d3e7169aee8946145f6b7306e35bc79bffad26346cfb94e10e9912a7",
+      "git_blob_sha": "a01dca663d0103c130f525017a4a9c313037e286"
+    },
+    {
+      "relative_path": "CiteSeer/CiteSeer/raw/ind.citeseer.test.index",
+      "url": "https://raw.githubusercontent.com/kimiyoung/planetoid/af6abf468a772cc055bec88c52e4d6f51b7c37e3/data/ind.citeseer.test.index",
+      "sha256": "2af990671580b6b2df5d158d1038f8292e30c9cd821b5453f399659b25b723d4",
+      "git_blob_sha": "62d9e3d5ed53c66b069125af98529d76c70d9b3e"
+    },
+    {
+      "relative_path": "CiteSeer/CiteSeer/raw/ind.citeseer.tx",
+      "url": "https://raw.githubusercontent.com/kimiyoung/planetoid/af6abf468a772cc055bec88c52e4d6f51b7c37e3/data/ind.citeseer.tx",
+      "sha256": "539a8906a2da97628d212f2fdd668c109a8b3f0d36574b59e5d3fd5b5303da21",
+      "git_blob_sha": "b2aff18aa1fc6f4f5e8c64db7643b59b24e42584"
+    },
+    {
+      "relative_path": "CiteSeer/CiteSeer/raw/ind.citeseer.ty",
+      "url": "https://raw.githubusercontent.com/kimiyoung/planetoid/af6abf468a772cc055bec88c52e4d6f51b7c37e3/data/ind.citeseer.ty",
+      "sha256": "55e5bd1ba1e733a04598753ad1a8d57957f4b8f89e74519f41f4f4938767e4ce",
+      "git_blob_sha": "3795f79df0cd1123f4478b77c148a5fbacc4cefb"
+    },
+    {
+      "relative_path": "CiteSeer/CiteSeer/raw/ind.citeseer.x",
+      "url": "https://raw.githubusercontent.com/kimiyoung/planetoid/af6abf468a772cc055bec88c52e4d6f51b7c37e3/data/ind.citeseer.x",
+      "sha256": "d20de19150741e555de0ed037195630fc194114ebc7fd72ced62810148aa22f6",
+      "git_blob_sha": "f094104a66f2689ffbd01085fe6a856689e9db9e"
+    },
+    {
+      "relative_path": "CiteSeer/CiteSeer/raw/ind.citeseer.y",
+      "url": "https://raw.githubusercontent.com/kimiyoung/planetoid/af6abf468a772cc055bec88c52e4d6f51b7c37e3/data/ind.citeseer.y",
+      "sha256": "8ba87e515d8e3ee3cf52f6d2c5b86aa73f11ecad825a808455209ec26cd54924",
+      "git_blob_sha": "e857ac49b611da98e101a068cf4855350274f68a"
+    }
+  ],
+  "Cora": [
+    {
+      "relative_path": "Cora/Cora/raw/ind.cora.allx",
+      "url": "https://raw.githubusercontent.com/kimiyoung/planetoid/af6abf468a772cc055bec88c52e4d6f51b7c37e3/data/ind.cora.allx",
+      "sha256": "9419ba2f26f5c35243db64aba110e0f35a04851609e0dc5433450676ca6b8543",
+      "git_blob_sha": "44d53b1fece343538e45592caac521d73c6f98d6"
+    },
+    {
+      "relative_path": "Cora/Cora/raw/ind.cora.ally",
+      "url": "https://raw.githubusercontent.com/kimiyoung/planetoid/af6abf468a772cc055bec88c52e4d6f51b7c37e3/data/ind.cora.ally",
+      "sha256": "2b998f5cc7fedc86e7f97ca2498f47a1ffc1462c29e2d578b23bf3f62b6e7d71",
+      "git_blob_sha": "04fbd0b083d09341fcf16b395c642329637f0542"
+    },
+    {
+      "relative_path": "Cora/Cora/raw/ind.cora.graph",
+      "url": "https://raw.githubusercontent.com/kimiyoung/planetoid/af6abf468a772cc055bec88c52e4d6f51b7c37e3/data/ind.cora.graph",
+      "sha256": "58f13302f39dde8852dad6fe6d15b89b077b6d7f837626bce671ef80344b383d",
+      "git_blob_sha": "4d3bf85dfc8b1c105a2c995597a1b3eed6947925"
+    },
+    {
+      "relative_path": "Cora/Cora/raw/ind.cora.test.index",
+      "url": "https://raw.githubusercontent.com/kimiyoung/planetoid/af6abf468a772cc055bec88c52e4d6f51b7c37e3/data/ind.cora.test.index",
+      "sha256": "297ce89af2b51a6a194181c7dbe1796c6a1cf9cd9349a88383b1b1e227867875",
+      "git_blob_sha": "ded8092db4cd767a367eebe09003b954a5316f24"
+    },
+    {
+      "relative_path": "Cora/Cora/raw/ind.cora.tx",
+      "url": "https://raw.githubusercontent.com/kimiyoung/planetoid/af6abf468a772cc055bec88c52e4d6f51b7c37e3/data/ind.cora.tx",
+      "sha256": "b9afbaa4a400df991f6f02ef677e1e44da55ffc04801fd02f9e673987829226a",
+      "git_blob_sha": "6e856d777401ee15dc8619db76c97d0a40ba2d60"
+    },
+    {
+      "relative_path": "Cora/Cora/raw/ind.cora.ty",
+      "url": "https://raw.githubusercontent.com/kimiyoung/planetoid/af6abf468a772cc055bec88c52e4d6f51b7c37e3/data/ind.cora.ty",
+      "sha256": "41f5ac76596a1699cc33f53084a2419e92961c42bb75f36fc38e616d348532ad",
+      "git_blob_sha": "da1734ab670b5c8ecee78a9c30b35566df916f4b"
+    },
+    {
+      "relative_path": "Cora/Cora/raw/ind.cora.x",
+      "url": "https://raw.githubusercontent.com/kimiyoung/planetoid/af6abf468a772cc055bec88c52e4d6f51b7c37e3/data/ind.cora.x",
+      "sha256": "23cfa55d91c6f624233f5eb7b6e3f141f1bd2b2ae39608a63cf5d084bb27baab",
+      "git_blob_sha": "c4a91d008245403e7f26aa616b437191509793c0"
+    },
+    {
+      "relative_path": "Cora/Cora/raw/ind.cora.y",
+      "url": "https://raw.githubusercontent.com/kimiyoung/planetoid/af6abf468a772cc055bec88c52e4d6f51b7c37e3/data/ind.cora.y",
+      "sha256": "94465c14eb53e04ca262198dcbb2521ee8af60fb3f3d546cd6ca24a511b0e7d1",
+      "git_blob_sha": "58e30ef120d3553cfaac33ff28c6b5436dbef661"
+    }
+  ],
+  "Roman-empire": [
+    {
+      "relative_path": "Roman-empire/roman_empire/raw/roman_empire.npz",
+      "url": "https://raw.githubusercontent.com/yandex-research/heterophilous-graphs/a431395582e929d88271309716bea4fe24ce6318/data/roman_empire.npz",
+      "sha256": "a58ba741d123bf892fe5c872138d07463d75a2e9012360b8dd78ac2d4766d428",
+      "git_blob_sha": "1f9bae5e95b28e529015269e98acb237b65d8d3b"
+    }
+  ]
+}

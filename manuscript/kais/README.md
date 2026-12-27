@@ -1,0 +1,3 @@
+# KAIS V4 manuscript (review draft)
+
+Main file: main.tex. Include the four generated v4_*.tex tables and the figures folder. Use the current official Springer Nature sn-jnl.cls and author instructions (https://www.springernature.com/gp/authors/campaigns/latex-author-support). The public GitHub artifact omits the class and bibliography style files, which are obtained from the official template. The separate Overleaf package contains those original files unchanged. Compile with pdfLaTeX three times. Author names, affiliations, factual declarations and a stable repository version are still pending. Read the manuscript in full before submission.

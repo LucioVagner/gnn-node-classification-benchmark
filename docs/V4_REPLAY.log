@@ -1,0 +1,1 @@
+Independent rerun in a new output directory: Minesweeper, all 20 split/budget cases and 560 selected classifier records, exact decoded record equality (masks, candidate scores, predictions, metrics, null metadata). Same CPU environment. Full clean-environment external replication not performed.

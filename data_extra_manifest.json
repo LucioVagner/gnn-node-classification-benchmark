@@ -1,0 +1,20 @@
+{
+  "minesweeper": {
+    "relative_path": "minesweeper.npz",
+    "url": "https://raw.githubusercontent.com/yandex-research/heterophilous-graphs/a431395582e929d88271309716bea4fe24ce6318/data/minesweeper.npz",
+    "sha256": "e664c8dacf1e8ac466c2c09ed4b237bd2c5541f47a6eae9c6092cb87f16412b3",
+    "git_blob_sha": "cc2387032c65b92a5c520c473db1527cbb329d32"
+  },
+  "questions": {
+    "relative_path": "questions.npz",
+    "url": "https://raw.githubusercontent.com/yandex-research/heterophilous-graphs/a431395582e929d88271309716bea4fe24ce6318/data/questions.npz",
+    "sha256": "757ebd772bab1475c4dd951ca9e364400c6db161656cff9d21780ee874cf3074",
+    "git_blob_sha": "4c7cb65057dbc9771af00fdfdee64a41b3875079"
+  },
+  "tolokers": {
+    "relative_path": "tolokers.npz",
+    "url": "https://raw.githubusercontent.com/yandex-research/heterophilous-graphs/a431395582e929d88271309716bea4fe24ce6318/data/tolokers.npz",
+    "sha256": "dacf3ac94cec53d03cd2adb5255c08b33dee1656c33ca8164a464bd9450a1667",
+    "git_blob_sha": "b8375a91a8f3c9e32c84fed7c151bbaf6ea6f0c7"
+  }
+}

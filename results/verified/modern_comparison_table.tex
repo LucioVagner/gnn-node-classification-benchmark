@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\centering
+\caption{Six neural architectures selected using the same two validation profiles: test macro-F1 in percent, mean (sample SD), five paired masks. Modern architectures are compact paper-equation implementations.}
+\label{tab:modern}
+\scriptsize\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{lrrrrr}
+\toprule
+Model & Cora & CiteSeer & PubMed & Roman-empire & Amazon-ratings\\
+\midrule
+MLP & 51.3 (1.3) & 52.8 (3.0) & 70.2 (1.5) & 41.0 (1.2) & 17.5 (1.8)\\
+GCN & 77.8 (2.2) & 64.8 (1.2) & 76.6 (2.2) & 23.2 (1.9) & 19.5 (1.2)\\
+GraphSAGE & 75.8 (1.3) & 61.4 (1.6) & 73.9 (1.7) & 46.7 (2.0) & 18.4 (1.4)\\
+GPR-GNN & 80.1 (2.1) & 65.2 (1.6) & 78.3 (2.8) & 35.9 (2.1) & 18.2 (1.5)\\
+SGFormer & 72.2 (0.9) & 59.7 (2.1) & 75.6 (2.6) & 42.2 (1.5) & 17.8 (2.9)\\
+c-IGNN & 76.2 (0.9) & 63.1 (1.9) & 75.9 (2.5) & 42.0 (2.3) & 10.7 (0.3)\\
+\bottomrule
+\end{tabular}
+\end{table}

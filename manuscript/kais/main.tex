@@ -1,0 +1,194 @@
+\documentclass[pdflatex,sn-basic]{sn-jnl}
+\usepackage{graphicx,booktabs,amsmath,amssymb}
+\graphicspath{{figures/}}
+\begin{document}
+\raggedbottom
+\title[When do edges help?]{When Do Edges Help? Degree-Preserving Diagnostics and Null-Guided Representation Selection with Scarce Node Labels}
+\author[1]{\fnm{Anonymous} \sur{authors}}
+\affil[1]{\orgname{Review draft: author details pending verification}}
+\abstract{Graph propagation can improve relative to randomized edges without improving over node attributes alone. We separate these comparisons using matched classifiers and degree-preserving null ensembles, and test whether the distinction is useful for representation selection under scarce fitting and validation labels. An exploratory study on five graphs motivated a prospectively specified extension on eight benchmark graphs and 48 factorial synthetic graphs, with 256 matched graph/split/budget cases and 12,032 classifier candidate fits. The synthetic experiment independently varies expected within-class edge share, expected degree and feature signal. At the 20-training-label budget, CiteSeer two-hop filtering loses 2.7 macro-F1 percentage points versus raw features but gains 27.0 against a mean of eight degree-preserving nulls. Across the 256 cases, the null-guided gate improves over conventional validation-only representation choice by just 0.13 percentage points on average (11 gains, 235 ties, 10 losses). The result limits its use as a general selector while supporting null ensembles as descriptive diagnostics. A targeted compact c-IGNN sensitivity study investigates a near-constant prediction failure observed in the earlier architecture comparison. Exact masks, prediction vectors, code and dataset revision checks are retained. We distinguish evidence about graph dependence from evidence about predictive benefit, and show that the former is not by itself a reliable reason to prefer propagation.}
+\keywords{Graph mining, node classification, graph neural networks, limited labels, degree-preserving null, representation selection}
+\maketitle
+
+\section{Introduction}
+Graph-based node classifiers use both attributes and connections. In citation graphs, neighboring articles can provide relevant topic information; in networks where neighbors differ systematically or node attributes are already informative, the same aggregation can obscure distinctions. Consequently, a graph-aware model outperforming a randomized-edge variant is not necessarily preferable to ignoring the graph. This matters for graph mining practitioners with limited labels, limited validation data and a need for transparent evidence before choosing a graph pipeline.
+
+We study two paired comparisons: original propagation versus a raw feature classifier, and original propagation versus a degree-preserving ensemble of randomized graphs. Both keep the candidate downstream classifier family and data partitions constant. These contrasts answer different questions: whether a specified graph filter improves prediction, and whether its score depends on the particular observed connectivity beyond degree preservation. Neither is a causal estimand for the graph itself.
+
+A useful diagnostic must be distinguished from an operational selection rule. We test a simple null-guided gate requiring a filtered representation to beat both a raw validation baseline and an upper quartile of its null-validation scores. The gate is compared with ordinary validation selection and a margin-only control; we report all results including cases where the gate harms prediction. Our aim is not a new neural architecture or universal model ranking.
+
+\textbf{Research questions.} RQ1: Under small, matched training and validation budgets, how often does a positive original-versus-null contrast coexist with a negative original-versus-raw contrast? RQ2: How do feature signal, class mixing and expected degree affect those contrasts in a synthetic factorial design? RQ3: Does incorporating an ensemble of degree-preserving controls improve downstream representation selection beyond validation scores alone? RQ4: What limits the interpretation of conventional versus more recent architecture comparisons?
+
+\textbf{Contributions.} (i) A controlled two-contrast empirical diagnostic and validation-only null gate; (ii) a prespecified, factorial synthetic extension and new splits across eight named benchmark graphs with scarce training and validation labels; (iii) a negative-result evaluation of the incremental decision value of the gate; and (iv) an auditable architecture sensitivity analysis and artifact with exact data revisions and predictions. We do not claim that graph randomization, fixed propagation, validation selection or graph-agnostic baselines are individually novel.
+
+\section{Related work}
+\subsection{Graph structure, signals and heterophily}
+GCN \citep{kipf}, GraphSAGE \citep{hamilton} and SGC \citep{wu} are common local aggregation methods; SIGN \citep{frasca} combines multiple precomputed graph filters. Separating ego and neighbor representations can help under heterophily \citep{zhu}. \citet{luan2022} study post-aggregation node similarity and adaptive mixing, while \citet{platonov2023metrics} formalize adjusted homophily and label informativeness. \citet{faber} consider separating attributes and edges for graph-level classification. \citet{luan2024} explicitly examine when graph-aware node classification benefits from edge bias, proposing measures for assessing potential improvement. Our study does not replace those measures or establish priority for the general question. It examines a complementary operational contrast holding the classifier family and search grid constant and empirically tests the additional value of a null-based validation gate, including when the gate does not improve upon ordinary validation.
+
+\subsection{Benchmark reliability and negative controls}
+\citet{shchur} show the importance of splits and training conditions. \citet{platonov} introduce five heterophilous graph benchmarks and emphasize strong standard comparators. \citet{luo} demonstrate how tuning can alter comparisons with recent GNNs. NodeGround \citep{nodeground} considers modern benchmark breadth and workflow costs; we focus on paired diagnostics under limited annotation.
+
+Double-edge swaps are a standard degree-preserving network null \citep{maslov}. \citet{micheli} evaluate rewiring as a method for improving message passing. In biological network prediction, \citet{rahimi} compare genuine connectivity with degree-preserving and fully random networks and examine feature ablations. These precedents show that randomized graph controls themselves are established. Our incremental contribution is the deliberately paired original/raw/null workflow, factorial stress test and direct comparison of an explicit null-guided validation policy against validation-only choice in scarce-label node classification.
+
+\subsection{Flexible architectures}
+GPR-GNN \citep{chien} learns weights for the propagation polynomial; SGFormer \citep{sgformer} combines global attention and a graph branch; IGNN \citep{gu} uses distinct hop-wise transformations. These motivate sensitivity studies, not claims of new architecture design. Our earlier compact implementations and limited search profiles are explicitly exploratory and should not be interpreted as reproductions of published leaderboard performance.
+
+\section{Methodology}
+\subsection{Problem and representations}
+Let $A$ be the symmetric adjacency of a simple graph, $X$ its node features and $y$ the class labels. The transductive protocol permits all node features and graph topology but withholds test labels from fitting and validation selection. Define
+\begin{equation}
+P=\widetilde D^{-1/2}(A+I)\widetilde D^{-1/2},\quad
+\widetilde D_{ii}=\sum_j(A+I)_{ij}.
+\end{equation}
+Four representations are $R_0=X$, $R_1=PX$, $R_2=P^2X$, and $R_c=[X|PX|P^2X]$. Logistic regression follows train-only standardization and searches inverse regularization strength $C\in\{0.1,1\}$ on the validation mask. Ties prefer smaller $C$. This fixes classifier family and search budget across representations; feature dimension and separately selected regularization can still differ. No causal mechanism is identified.
+
+For split $s$ and representation $r$, let $F_s(r)$ denote test macro-F1 for its validation-selected classifier. Generate $J$ randomized adjacencies $A^{(j)}$ by five accepted double-edge swaps per original edge. Each attempt chooses two distinct edges, orients one uniformly and rejects loops or duplicate edges. Every graph retains each node degree and the edge count. Graph connectivity, spectral structure and class mixing may change; a finite swap chain is not asserted to sample uniformly. Null representations use the same transformation with $P^{(j)}$ and independent validation tuning. Define
+\begin{equation}
+B_{s,r}=F_s(r)-F_s(R_0),\qquad
+E_{s,r}=F_s(r)-\frac{1}{J}\sum_{j=1}^J F_s(r^{(j)}).
+\label{eq:contrast}
+\end{equation}
+The two effects share $F_s(r)$ and are not statistically independent. Positive $E$ is evidence of comparative edge-arrangement utility under the specified pipeline, not a guarantee that $B>0$.
+
+\subsection{Null-guided validation selection}
+Let $v_s(r)$ be the selected candidate's validation macro-F1 and
+\begin{equation}
+q_s(r)=\operatorname{quantile}_{0.75}\{v_s(r^{(j)}):j=1,\ldots,J\}.
+\end{equation}
+For graph-filtered candidates $r\in\{R_1,R_2,R_c\}$, define the eligible set
+\begin{equation}
+\mathcal{A}_s=\{R_0\}\cup\{r:v_s(r)>v_s(R_0),~v_s(r)>q_s(r)\}.
+\end{equation}
+The \emph{Gate75} policy selects $\arg\max_{r\in\mathcal{A}_s}v_s(r)$, with deterministic tie order $R_0,R_1,R_2,R_c$. The conventional policy maximizes $v_s$ over all four. A margin-only policy instead requires $v_s(r)>v_s(R_0)+0.05$, to assess whether simple conservatism suffices. Always-raw and each fixed filtered representation are additional comparators. Quantile interpolation is linear. All policies are defined before the V4 runs and use validation scores exclusively. The test-oracle regret $\max_r F_s(r)-F_s(r_\mathrm{selected})$ is retrospective and never used for selection. No claims of calibration, formal hypothesis testing or optimal threshold are made.
+
+\section{Experimental protocol}
+\subsection{Exploratory phase and new cases}
+The earlier study evaluated five graphs (Cora, CiteSeer, PubMed, Roman-empire, Amazon-ratings), five masks, 20 fitting labels/class and 500 validation labels. This phase included conventional neural models, walk embeddings, fixed-filter diagnostics and compact adaptive/attention models. Its results motivated V4; they were inspected before the new protocol and are explicitly exploratory. The earlier records are retained separately, not counted again as V4 experiments.
+
+V4 adds Minesweeper, Tolokers and Questions from \citet{platonov}. Minesweeper is a synthetic benchmark in the published collection, distinct from our factorial graphs. We refer to these eight named graphs collectively as benchmarks. Dataset SHA-256 hashes and Git blob hashes were checked against pinned upstream revisions. The 15 unlabeled CiteSeer nodes are excluded from masks, not relabeled as class zero; graph propagation can still use unlabeled nodes. Undirected symmetric edges are deduplicated and loops removed before normalization.
+
+\begin{table}[ht]
+\centering
+\caption{Named benchmark graphs after symmetrization and deduplication. Counts are computed from the loaded graph. $h$ is the retrospective labeled-edge same-class fraction, not a selection input.}
+\label{tab:graphs}
+\input{v4_graph_table.tex}
+\end{table}
+
+For each graph, fresh seeds 4101--4110 shuffle eligible nodes within each class, reserve up to 20 training and 10 validation labels/class, and select 500 test nodes uniformly from the remaining nodes. The small-budget case uses the first 5 train and 5 validation labels/class; the larger uses 20 and 10. Both share test nodes and nesting. They address scarcity of both fitting and validation labels, unlike the earlier 500-validation-label setting. These partitions are custom and not official benchmark splits. They can overlap with one another and with earlier masks on familiar graphs, not independent unseen graphs. Original labels are used only to construct the stratified splits, to fit on training nodes, to select on validation nodes and to assess held-out predictions; full-label $h$ is retrospective.
+
+Eight independent rewiring seeds per named graph (7301--7308) produce $J=8$ null realizations. We record overlap rather than assuming exact uniform sampling.
+
+\subsection{Synthetic factorial design}
+We generate 48 simple undirected attributed graphs: 3 balanced classes, 480 nodes, 16 independent Gaussian feature dimensions with unit variance, and a class-dependent mean shift $\delta\in\{0.3,2\}$ along the corresponding first three dimensions. Conditional on class assignments, edges are independently present with
+\begin{equation}
+p_\mathrm{within}=\frac{d h}{n/3-1},\qquad p_\mathrm{between}=\frac{d(1-h)}{2n/3},
+\end{equation}
+where expected degree $d\in\{6,18\}$ and expected within-class edge share $h\in\{0.1,1/3,0.8\}$. There are four distinct graph realizations per factorial cell; realized degrees and class mixing vary. The same two training/validation budgets apply, with one partition per realization and 300 test nodes. Each synthetic graph has four independently seeded degree-preserving nulls. Both budgets share test nodes. This controlled generator varies feature informativeness separately from edge mixing and expected density, but does not represent all real network processes.
+
+\subsection{Metrics, reproducibility and inference}
+Primary metric is macro-F1 averaged over all classes, zero for undefined F1; accuracy is retained as secondary. For named graphs there are $8\cdot10\cdot2=160$ matched graph/split/budget cases; synthetic graphs contribute 96, total 256. For every case, store all four original selected records and three selected records per null, plus candidate validation scores and exact validation/test predictions. This yields 6,016 selected classifier records and 12,032 classifier candidate fits. The records are not independent statistical replicates. We report paired differences, descriptive variability, gain/tie/loss counts and regret; no significance tests on overlapping partitions or across correlated graph-budget cases. A constant-class baseline uses most frequent validation class (ties lowest index).
+
+All new classifier records were recomputed from predictions and validated against masks and label eligibility. The environment uses Python 3.12, NumPy 1.26.4, SciPy 1.12.0, scikit-learn 1.5.2 and CPU PyTorch 2.5.0. Twenty-one automated tests passed. Protocol, data provenance, candidate records, scripts and summaries are archived. Runtime logs are not controlled resource comparisons.
+
+\subsection{Targeted architecture sensitivity}
+V3's compact GPR-GNN, SGFormer and c-IGNN used a common two-profile search; results do not replicate author implementations. In Amazon-ratings the c-IGNN predicts class 1 in 4,999 of 5,000 original test instances, makes identical predictions on original and rewired conditions across all five masks, and all 20 candidate best checkpoints are epoch one. We therefore retain rather than dismiss this training failure.
+
+V4 separately evaluates compact c-IGNN on original graph, a degree-preserving null and an identity variant feeding repeated raw features into the same hop transforms (same parameter count for a given width), plus MLP. Three fresh masks (4101--4103), two initialization seeds (42,43), 20 fitting and 10 validation labels/class, and six prespecified profiles are used: hidden width 32 or 64, dropout 0, 0.25 or 0.5, Adam learning rates 0.001, 0.005 or 0.01, weight decay 0.0005, up to 150 epochs, patience 30, earliest checkpoint 5. The exact six combinations are in the protocol/script. Checkpoints and profiles maximize validation macro-F1, breaking ties by validation cross-entropy. Selected predictions and class counts are recorded (144 candidate fits, 24 selected records). This changes multiple factors versus V3 and cannot isolate which change caused recovery. We inspected the official IGNN source revision but did not execute the full official repository; it requires additional dependencies and its published settings are different.
+
+\section{Results}
+\subsection{RQ1: Edge-arrangement versus net graph benefit}
+The exploratory V3 observation is repeated qualitatively with fresh masks and smaller validation sets: at 20 train labels/class CiteSeer two-hop propagation loses 2.7 pp over raw attributes and gains 27.0 against eight-null mean; at 5 labels/class the corresponding means are approximately -6.9 and +14.0 pp. Roman-empire likewise shows negative two-hop net benefit at both budgets but near-zero positive mean arrangement contrasts. This does not imply its edges are generally uninformative; other aggregation rules may exploit them.
+
+\begin{table}[ht]
+\centering
+\caption{V4 benchmark mean two-hop contrasts, in macro-F1 percentage points. $B$: original minus raw; $E$: original minus the mean degree-preserving null score. Ten matched masks per graph and budget.}
+\label{tab:contrasts}
+\input{v4_benchmark_contrasts.tex}
+\end{table}
+
+Across named benchmark graph/split/budget cases, the combination $B<0,E>0$ appears in 39/160 Hop2 comparisons. Across the factorial synthetic cases it appears in 20/96. The counts are descriptive, include correlated budgets and do not estimate prevalence in a population of graphs. The original versus null contrast is not a substitute for direct raw comparisons.
+
+\subsection{RQ2: Synthetic feature signal, class mixing and degree}
+Figure~\ref{fig:synth} shows 20-label results averaged over four graph realizations per factorial cell. In the low within-class-share condition ($h=0.1$) with strong feature signal ($\delta=2$), mean two-hop net benefit is -25.8 pp at expected degree 6 despite a +1.1 pp arrangement contrast. At expected degree 18, the corresponding means are +5.6 and +29.3 pp. When $h=1/3$ and $\delta=2$, net two-hop effects are strongly negative at both degrees. At $h=0.8$, both contrasts are positive across the displayed cell means, but the magnitude depends on raw feature signal. Thus the diagnostic separates useful connectivity from the cost of replacing informative raw features. These are effects in the specified stochastic generator, not a proof of mechanisms in the benchmark graphs.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.98\linewidth]{synthetic_factorial.pdf}
+\caption{Synthetic factorial results at 20 training and 10 validation labels per class. Each point is the mean over four generated graphs. The two contrasts use matched fixed-filter pipelines.}
+\label{fig:synth}
+\end{figure}
+
+\subsection{RQ3: Does null-guided selection add practical value?}
+Table~\ref{tab:selection} reports the mean macro-F1 of every selection policy. Gate75 changes the ordinary validation selection in only 21 of 256 cases and yields 11 gains, 235 ties and 10 losses by test macro-F1. Overall paired mean improvement versus conventional validation is 0.13 pp (versus margin-only, +0.49 pp). These pooled case averages weight each benchmark split/budget and each synthetic realization/budget equally; they are not estimates of a population-level treatment effect.
+
+\begin{table}[ht]
+\centering
+\caption{Validation selection comparison (macro-F1 percent). Fixed representation policies and simple validation-only choice are baselines. The oracle is an inaccessible test-based upper reference within four candidates. G/T/L counts compare Gate75 with validation-only.}
+\label{tab:selection}
+\setlength{\tabcolsep}{2.3pt}\input{v4_selection.tex}
+\end{table}
+
+The mean Gate75 difference is +0.26 pp across benchmark 5-label cases, -0.02 pp at 20 labels; synthetic groups show small positive averages (+0.23 and +0.07 pp). Gates can harm individual cases: Questions improves by 2.4 pp on average in the benchmark 5-label setting, but Tolokers loses 0.6 pp, and Amazon-ratings loses around 0.5 pp in the 20-label setting. Figure~\ref{fig:gate} shows variability across masks. The mean additional benefit is not large enough to justify declaring Gate75 superior, or computing a null ensemble routinely for predictive selection. Its main value in this experiment is diagnostic: it reveals differing reasons for filter failure or success and redirects attention to appropriate baselines. Ordinary validation selection remains a defensible default.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.98\linewidth]{gate_benchmark.pdf}
+\caption{Paired Gate75 minus conventional validation-only test macro-F1. Bars show means, error bars sample SD across ten paired masks. SD is descriptive, not a confidence interval.}
+\label{fig:gate}
+\end{figure}
+
+\subsection{RQ4: Architecture comparison and training failure}
+In the earlier restricted, compact comparison GPR-GNN had the highest mean on three citation graphs (Cora 80.1, CiteSeer 65.2, PubMed 78.3 macro-F1 percent); GraphSAGE reached 46.7 on Roman-empire and GCN 19.5 on Amazon-ratings. SGFormer and c-IGNN did not uniformly improve on conventional models. These earlier masks, profiles and validation budgets differ from V4 and are not mixed into the new comparisons. Results for all six original architectures and raw predictions are retained in the archive.
+
+The V4 c-IGNN audit addresses the near-constant predictor directly (Table~\ref{tab:cignn}). In the new original-graph runs, the average largest predicted class share falls to 31.4\% and all five classes are predicted for each of six cases. The original-graph compact variant reaches 20.4\% mean macro-F1 versus 19.0\% for its identity variant, 18.8\% on the rewired null and 18.7\% for MLP. This demonstrates recovery from the observed failure under a changed protocol, not evidence of definitive superiority. A model with multiple predicted classes may still generalize poorly. Differences across the two seeds and three masks, along with non-equivalent model widths and the unreplicated official recipes, limit inference.
+
+\begin{table}[ht]
+\centering
+\caption{V4 Amazon-ratings sensitivity: average macro-F1 (sample SD), accuracy and largest predicted-class share in percent across six mask/seed combinations.}
+\label{tab:cignn}
+\input{v4_cignn.tex}
+\end{table}
+
+\section{Discussion}
+The strongest empirically supported claim is a distinction, not a ranking. A substantially positive original-versus-null difference can coexist with a negative original-versus-raw difference. The practical policy that tries to exploit the distinction showed marginal mean gain and nearly balanced changes in both directions. The null gate adds computation and can be unstable with small validation sets. We recommend it for diagnosis and stress testing rather than as a general-purpose selection algorithm.
+
+The factorial results explain how the two contrasts can move independently in a specified generator: strong attributes make loss of raw information consequential, while a favorable pattern of class mixing and density can make high-order neighborhoods informative. They motivate reporting direct raw and null comparisons, and considering retention of raw attributes when repeated aggregation performs poorly. Existing homophily measures and graph signal diagnostics remain complementary; a future prospective evaluation should directly compare null gating against those measures and measure decision costs.
+
+\subsection{Threats to validity}
+We use eight benchmark graphs and four generated graphs per factorial cell; repeated masks and nested budgets produce dependent observations. The synthetic generator is a simplified stochastic block-style model. Degree-preserving randomization changes other graph statistics and is not an exact uniform sampler; rewired contrast cannot isolate any one causal property. Input representations and regularization may differ, and logistic regression's ability to utilize a feature vector depends on scaling, dimension and sample size. Validation is stratified, test is uniformly sampled from remaining labeled nodes, and results may differ with alternative splitting policies. Feature-only predictors may have input attributes that already encode information correlated with structure. Test scores were used to describe results, never to select a candidate within V4; the protocol itself was motivated by inspected V3 results.
+
+Only the fixed-filter diagnostic receives the full expanded benchmark and null ensemble. The c-IGNN sensitivity is not an official-code replication and examines Amazon-ratings only; no additional extensive neural architecture or hyperparameter leaderboard is claimed. The earlier GPR-GNN and SGFormer remain illustrative. No parameter-matched general architecture comparison, computation-cost benchmark, formally independent external population or statistically significant advantage is established. The goal is limited empirical understanding, not prescriptive guarantees.
+
+\section{Conclusion}
+The two-contrast diagnostic documents when graph-dependent prediction is not a net improvement over node attributes. New scarce-label masks, additional benchmark graphs and 48 generated graphs expose both favorable and adverse graph filtering conditions. A prospective null-guided decision rule yields only a marginal mean difference over conventional validation, and does not justify a universal recommendation. The c-IGNN audit shows why architecture comparisons must examine training behavior and per-class predictions, not just summary scores. The reproducible artifact supports checking every claimed empirical result.
+
+\section*{Declarations}
+\textbf{Funding:} Pending verification by the named authors.\par
+\textbf{Competing interests:} Pending verification by the named authors.\par
+\textbf{Author contributions:} Authorship, order and individual contributions require confirmation.\par
+\textbf{Data availability:} The upstream benchmark repositories are \url{https://github.com/kimiyoung/planetoid} and \url{https://github.com/yandex-research/heterophilous-graphs}. Pinned revisions and checksums are provided. Synthetic data are generated deterministically. Raw benchmark files are not redistributed.\par
+\textbf{Code availability:} Research review artifact: \url{https://github.com/LucioVagner/gnn-node-classification-benchmark}. The final submission must specify the verified stable commit/release.\par
+\textbf{Generative AI assistance:} ChatGPT assisted with protocol design, implementation, analysis, drafting and reviewing. Reported results come from executed experiments and saved predictions. All named authors must independently review and validate the code, analyses, conclusions, attribution and final manuscript before submission, and disclose any other AI tools used.
+
+\begin{thebibliography}{99}
+\bibitem[Chien et~al.(2021)]{chien} Chien E, Peng J, Li P, Milenkovic O (2021) Adaptive universal generalized PageRank graph neural network. International Conference on Learning Representations. \url{https://arxiv.org/abs/2006.07988}
+\bibitem[Faber et~al.(2021)]{faber} Faber L, Lu Y, Wattenhofer R (2021) Should graph neural networks use features, edges, or both? arXiv:2103.06857. \url{https://arxiv.org/abs/2103.06857}
+\bibitem[Frasca et~al.(2020)]{frasca} Frasca F, Rossi E, Eynard D, Chamberlain B, Bronstein M, Monti F (2020) SIGN: Scalable Inception Graph Neural Networks. arXiv:2004.11198. \url{https://arxiv.org/abs/2004.11198}
+\bibitem[Gu et~al.(2025)]{gu} Gu M, Zheng Z, Zhou S, Liu M, Chen J, Tan Q, Li L, Bu J (2025) Making classic GNNs strong baselines across varying homophily: A smoothness--generalization perspective. Advances in Neural Information Processing Systems 38. \url{https://doi.org/10.52202/085713-1701}
+\bibitem[Hamilton et~al.(2017)]{hamilton} Hamilton WL, Ying R, Leskovec J (2017) Inductive representation learning on large graphs. Advances in Neural Information Processing Systems 30. \url{https://arxiv.org/abs/1706.02216}
+\bibitem[Kipf and Welling(2017)]{kipf} Kipf TN, Welling M (2017) Semi-supervised classification with graph convolutional networks. International Conference on Learning Representations. \url{https://arxiv.org/abs/1609.02907}
+\bibitem[Lee et~al.(2026)]{nodeground} Lee J, Lee D, Jeong M, Yoo J (2026) NodeGround: A node classification benchmark in the graph foundation model era. Preprint, arXiv:2609.39673. \url{https://arxiv.org/abs/2609.39673}
+\bibitem[Luan et~al.(2022)]{luan2022} Luan S, Hua C, Lu Q, Zhu J, Zhao M, Zhang S, Chang XW, Precup D (2022) Revisiting heterophily for graph neural networks. Advances in Neural Information Processing Systems 35. \url{https://doi.org/10.52202/068431-0100}
+\bibitem[Luan et~al.(2024)]{luan2024} Luan S, Hua C, Lu Q, Zhu J, Chang XW, Precup D (2024) When do we need graph neural networks for node classification? \url{https://doi.org/10.1007/978-3-031-53468-3_4}
+\bibitem[Luo et~al.(2024)]{luo} Luo Y, Shi L, Wu X-M (2024) Classic GNNs are strong baselines: Reassessing GNNs for node classification. Advances in Neural Information Processing Systems 37. \url{https://doi.org/10.52202/079017-3098}
+\bibitem[Maslov and Sneppen(2002)]{maslov} Maslov S, Sneppen K (2002) Specificity and stability in topology of protein networks. Science 296(5569):910--913. \url{https://doi.org/10.1126/science.1065103}
+\bibitem[Micheli and Tortorella(2025)]{micheli} Micheli A, Tortorella D (2025) An empirical evaluation of rewiring approaches in graph neural networks. Pattern Recognition Letters 196:134--141. \url{https://doi.org/10.1016/j.patrec.2025.05.021}
+\bibitem[Platonov et~al.(2023a)]{platonov} Platonov O, Kuznedelev D, Diskin M, Babenko A, Prokhorenkova L (2023) A critical look at the evaluation of GNNs under heterophily: Are we really making progress? International Conference on Learning Representations. \url{https://arxiv.org/abs/2302.11640}
+\bibitem[Platonov et~al.(2023b)]{platonov2023metrics} Platonov O, Kuznedelev D, Babenko A, Prokhorenkova L (2023) Characterizing graph datasets for node classification: Homophily-heterophily dichotomy and beyond. Advances in Neural Information Processing Systems 36. \url{https://doi.org/10.52202/075280-0025}
+\bibitem[Rahimi et~al.(2026)]{rahimi} Rahimi S, Bonner S, Afzal A, Milo M, Morrissey E, Petsalaki E (2026) Biological network organization, not generic graph topology, drives graph-based gene essentiality prediction. Bioinformatics Advances. \url{https://doi.org/10.1093/bioadv/vbag344}
+\bibitem[Shchur et~al.(2018)]{shchur} Shchur O, Mumme M, Bojchevski A, G\"unnemann S (2018) Pitfalls of graph neural network evaluation. Preprint, arXiv:1811.05868. \url{https://arxiv.org/abs/1811.05868}
+\bibitem[Wu et~al.(2019)]{wu} Wu F, Souza A, Zhang T, Fifty C, Yu T, Weinberger KQ (2019) Simplifying graph convolutional networks. Proceedings of the 36th International Conference on Machine Learning, PMLR 97:6861--6871. \url{https://proceedings.mlr.press/v97/wu19e.html}
+\bibitem[Wu et~al.(2023)]{sgformer} Wu Q, Zhao W, Yang C, Zhang H, Nie F, Jiang H, Bian Y, Yan J (2023) SGFormer: Simplifying and empowering transformers for large-graph representations. Advances in Neural Information Processing Systems 36. \url{https://doi.org/10.52202/075280-2826}
+\bibitem[Zhu et~al.(2020)]{zhu} Zhu J, Yan Y, Zhao L, Heimann M, Akoglu L, Koutra D (2020) Beyond homophily in graph neural networks: Current limitations and effective designs. Advances in Neural Information Processing Systems 33. \url{https://arxiv.org/abs/2006.11468}
+\end{thebibliography}
+\end{document}
