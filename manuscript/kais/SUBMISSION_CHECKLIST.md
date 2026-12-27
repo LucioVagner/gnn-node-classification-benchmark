@@ -1,11 +1,12 @@
-# KAIS V4 submission checklist
+# KAIS V5 submission checklist
 
-- [x] Prospective V4 protocol before new outcomes.
-- [x] Expanded named benchmarks and synthetic factorial.
-- [x] Predicted-class collapse investigation and matched sensitivity.
-- [x] 21 unit tests, verified dataset revisions, stored predictions and tables.
-- [x] Rewritten Springer manuscript, including negative result and limitations.
-- [ ] Independent human author verification, author names/order/affiliations, factual funding and competing interests.
-- [ ] Confirm sharing rights, citation authors and repository license, then archive version with stable identifier.
-- [ ] Revalidate exact journal policies and submission format; use subscription route if accepted and eligible, do not submit simultaneously.
-- [ ] Manuscript remains review draft. Official implementation replication, larger neural tuning and independent external studies would strengthen evidence.
+- [x] Freeze the prospective V5 protocol before the new fits.
+- [x] Add two real benchmarks, 288 synthetic graphs, distinct nulls, smoothness baselines and graph-level resampling.
+- [x] Complete 14,880 core, 2,484 nonlinear/official and 162 upstream candidate fits; retain negative findings.
+- [x] Verify predictions/metrics, masks, archive integrity, two independent synthetic replay fixtures, and 27 automated tests.
+- [x] Rewrite the English manuscript around the diagnostic and explicitly limit the decision-policy claim.
+- [ ] Independent author scientific verification and approval; confirm names, order, affiliation, author contributions, funding, competing interests and AI disclosures.
+- [ ] Verify repository sharing rights, contributor attribution and license, then consider archival DOI.
+- [ ] Verify journal's current scope, submission instructions, publication model and fees; select the subscription/non-open-access route if available and eligible.
+- [ ] Consider broader architecture tuning, external independent retraining and official-split nulls if reviewers need them.
+- [ ] Upload only after author verification; no submission or acceptance has occurred.

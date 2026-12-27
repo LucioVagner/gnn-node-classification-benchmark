@@ -1,11 +1,13 @@
 Dear Editor,
 
-Please consider our manuscript, “When Do Edges Help? Degree-Preserving Diagnostics and Null-Guided Representation Selection with Scarce Node Labels,” for Knowledge and Information Systems.
+Please consider the manuscript “When Beating Randomized Edges Is Not Enough: Diagnosing Graph Propagation under Scarce Node Labels” for Knowledge and Information Systems.
 
-We investigate the distinction between predictive benefit relative to node attributes and the comparative value of the observed edge arrangement. A prespecified extension across eight named benchmark graphs and 48 factorial synthetic graphs evaluates an explicit null-guided validation selector against ordinary validation. The selector provides only marginal incremental mean benefit, an important limitation we report rather than suppress. The experiments provide empirical diagnostic evidence and reproducible controls, rather than claiming a new GNN architecture or state-of-the-art ranking.
+We investigate a graph-mining evaluation concern: superiority over randomized connectivity does not necessarily establish benefit over raw node attributes. A prospectively specified follow-up examines this discrepancy and the incremental decision value of null evidence under scarce labels, using ten benchmark graphs and 288 new factorial synthetic graphs, two distinct edge controls, and 696 matched cases. We also compare the diagnostic with published smoothness measures, validation-only selection, nonlinear predictors and author-code model classes. Our findings support paired raw and null reporting; the negative results on null-guided selection are made explicit rather than presented as a state-of-the-art advance.
 
-The accompanying repository provides code, pinned data provenance, predictions, experimental protocols and scripts to reproduce the reported summaries. The authors will complete all declarations and confirm the final artifact version, originality, author consent and disclosure of assistance before submission.
+The accompanying repository contains the versioned protocol, code, data and upstream revision manifests, exact compressed prediction records and verification scripts. We believe the study is relevant to robust evaluation and practical methodology in graph mining.
+
+[Before sending: confirm that all authors approve the manuscript and submission, confirm originality and exclusive submission, complete the declarations and author metadata, and review the journal's current policies.]
 
 Sincerely,
 
-[Corresponding author — verified name and contact required]
+[Verified corresponding author, affiliation and contact]
