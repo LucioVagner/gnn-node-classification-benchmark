@@ -1,0 +1,14 @@
+{
+  "core_graphs": 298,
+  "core_cases": 696,
+  "core_selected": 7440,
+  "core_fits": 14880,
+  "convergence_warnings": 0,
+  "mlp_graphs": 34,
+  "mlp_scarce_cases": 108,
+  "official_case_models": 36,
+  "mlp_and_official_selected": 648,
+  "mlp_and_official_fits": 2484,
+  "upstream_selected": 54,
+  "upstream_fits": 162
+}

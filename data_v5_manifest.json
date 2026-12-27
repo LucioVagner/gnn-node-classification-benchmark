@@ -1,0 +1,189 @@
+[
+  {
+    "kind": "data",
+    "repo": "shchur/gnn-benchmark",
+    "revision": "1e72912a0810cdf27ae54fd589a3b43358a2b161",
+    "path": "data/npz/amazon_electronics_computers.npz",
+    "filename": "amazon_electronics_computers.npz",
+    "url": "https://raw.githubusercontent.com/shchur/gnn-benchmark/1e72912a0810cdf27ae54fd589a3b43358a2b161/data/npz/amazon_electronics_computers.npz",
+    "bytes": 31921488,
+    "git_blob": "8120e4148a330b3fafe37c4476823302d9d834b9",
+    "sha256": "736ba1d9fd85eac2da83a5ad25c463f04b0031a6ca01563f90a7099d9e8ffb2c"
+  },
+  {
+    "kind": "data",
+    "repo": "shchur/gnn-benchmark",
+    "revision": "1e72912a0810cdf27ae54fd589a3b43358a2b161",
+    "path": "data/npz/ms_academic_cs.npz",
+    "filename": "ms_academic_cs.npz",
+    "url": "https://raw.githubusercontent.com/shchur/gnn-benchmark/1e72912a0810cdf27ae54fd589a3b43358a2b161/data/npz/ms_academic_cs.npz",
+    "bytes": 12835626,
+    "git_blob": "9bdd7da943d86b74297e8d32e99eb64245b52835",
+    "sha256": "933c745734e78908c7eb77172a673fee0503f30e26e5a99b36814d88534c42e3"
+  },
+  {
+    "kind": "model",
+    "repo": "jianhao2016/GPRGNN",
+    "revision": "4e0a7ee5435058b70eaec3c23c55fb96dc37f2d5",
+    "path": "src/GNN_models.py",
+    "filename": "GNN_models.py",
+    "url": "https://raw.githubusercontent.com/jianhao2016/GPRGNN/4e0a7ee5435058b70eaec3c23c55fb96dc37f2d5/src/GNN_models.py",
+    "bytes": 8215,
+    "git_blob": "b6479376202860876c491037c9dc5458a877a122",
+    "sha256": "834f2e2fba152f94d670c565431f192a2f20dbf727c53bf1f03d241f34505b05"
+  },
+  {
+    "kind": "model",
+    "repo": "qitianwu/SGFormer",
+    "revision": "87d36a9b90174569f47531d3f17ea882b84b9626",
+    "path": "medium/ours.py",
+    "filename": "ours.py",
+    "url": "https://raw.githubusercontent.com/qitianwu/SGFormer/87d36a9b90174569f47531d3f17ea882b84b9626/medium/ours.py",
+    "bytes": 7764,
+    "git_blob": "f7cc50c998778c9641d16498d37bff68923569ed",
+    "sha256": "cc1545c3abaa01169c892045c2db03dc11d0d5156755d0d8a784c26fcdf1eb8e"
+  },
+  {
+    "kind": "model",
+    "repo": "qitianwu/SGFormer",
+    "revision": "87d36a9b90174569f47531d3f17ea882b84b9626",
+    "path": "medium/models.py",
+    "filename": "models.py",
+    "url": "https://raw.githubusercontent.com/qitianwu/SGFormer/87d36a9b90174569f47531d3f17ea882b84b9626/medium/models.py",
+    "bytes": 14649,
+    "git_blob": "b1034b7e3fc36917a077377e880e51787ff081f6",
+    "sha256": "07b89316c8c237a0527c5ab66e8301ee51fb3eda2112eeb02d69eac41fe04224"
+  },
+  {
+    "kind": "model",
+    "repo": "galogm/IGNN",
+    "revision": "7a1bb0adb3ccb78e193276e181cbf8d2090ed61f",
+    "path": "ignn/__init__.py",
+    "filename": "ignn/__init__.py",
+    "url": "https://raw.githubusercontent.com/galogm/IGNN/7a1bb0adb3ccb78e193276e181cbf8d2090ed61f/ignn/__init__.py",
+    "bytes": 36,
+    "git_blob": "9106d6b7d249320acbee0e3fcf8964b6b1a5166e",
+    "sha256": "8b7e0ee95c12d67c1acc7ddc66a8cdbafdcf2d149d585dd43f10631696d3613e"
+  },
+  {
+    "kind": "model",
+    "repo": "galogm/IGNN",
+    "revision": "7a1bb0adb3ccb78e193276e181cbf8d2090ed61f",
+    "path": "ignn/utils/logging.py",
+    "filename": "ignn/utils/logging.py",
+    "url": "https://raw.githubusercontent.com/galogm/IGNN/7a1bb0adb3ccb78e193276e181cbf8d2090ed61f/ignn/utils/logging.py",
+    "bytes": 10444,
+    "git_blob": "cc11c19d5e726febe8eb2d519bfdb72c686abcb8",
+    "sha256": "f739b1ae06e3f39401c665aa948ddfa477d202434624090942a7f527669dce68"
+  },
+  {
+    "kind": "model",
+    "repo": "galogm/IGNN",
+    "revision": "7a1bb0adb3ccb78e193276e181cbf8d2090ed61f",
+    "path": "ignn/utils/common.py",
+    "filename": "ignn/utils/common.py",
+    "url": "https://raw.githubusercontent.com/galogm/IGNN/7a1bb0adb3ccb78e193276e181cbf8d2090ed61f/ignn/utils/common.py",
+    "bytes": 6143,
+    "git_blob": "884157e1968791fa3fffdcb8cff9276165becd64",
+    "sha256": "f4daec0d1118cd5f17bda9349a55c10fa0b66ab3f3a8a9ed9ab3d4d14717de20"
+  },
+  {
+    "kind": "model",
+    "repo": "galogm/IGNN",
+    "revision": "7a1bb0adb3ccb78e193276e181cbf8d2090ed61f",
+    "path": "ignn/utils/__init__.py",
+    "filename": "ignn/utils/__init__.py",
+    "url": "https://raw.githubusercontent.com/galogm/IGNN/7a1bb0adb3ccb78e193276e181cbf8d2090ed61f/ignn/utils/__init__.py",
+    "bytes": 87,
+    "git_blob": "cfde8ff010704092c62a1f2ddaa32bd8e7536d36",
+    "sha256": "88bd78328985f71cfccef63140cd97eefcff01b419ee03abf355fbf917b0e88d"
+  },
+  {
+    "kind": "model",
+    "repo": "galogm/IGNN",
+    "revision": "7a1bb0adb3ccb78e193276e181cbf8d2090ed61f",
+    "path": "ignn/modules/__init__.py",
+    "filename": "ignn/modules/__init__.py",
+    "url": "https://raw.githubusercontent.com/galogm/IGNN/7a1bb0adb3ccb78e193276e181cbf8d2090ed61f/ignn/modules/__init__.py",
+    "bytes": 47,
+    "git_blob": "0ae4aec282bde16348c66029d198b8b3c19bf991",
+    "sha256": "23cf3638be7721bebd62ec7feaba363268a01401ba7b54c00a8b0bba844927ae"
+  },
+  {
+    "kind": "model",
+    "repo": "galogm/IGNN",
+    "revision": "7a1bb0adb3ccb78e193276e181cbf8d2090ed61f",
+    "path": "ignn/modules/IGNNConv.py",
+    "filename": "ignn/modules/IGNNConv.py",
+    "url": "https://raw.githubusercontent.com/galogm/IGNN/7a1bb0adb3ccb78e193276e181cbf8d2090ed61f/ignn/modules/IGNNConv.py",
+    "bytes": 16997,
+    "git_blob": "5beb02760ccd99165eb596eca7f199cf5631f2bd",
+    "sha256": "5b78ec1081d0e6e899bad4771aef339596ca63f8fb2f39d59fb309151a4bcb30"
+  },
+  {
+    "kind": "model",
+    "repo": "galogm/IGNN",
+    "revision": "7a1bb0adb3ccb78e193276e181cbf8d2090ed61f",
+    "path": "ignn/modules/GCNIncep.py",
+    "filename": "ignn/modules/GCNIncep.py",
+    "url": "https://raw.githubusercontent.com/galogm/IGNN/7a1bb0adb3ccb78e193276e181cbf8d2090ed61f/ignn/modules/GCNIncep.py",
+    "bytes": 10826,
+    "git_blob": "e23d19d5feb58c7dcf08b992a12fc8c1b2ab05df",
+    "sha256": "dc791ed5d15cec192b26c171e7ea05556853b74002ebba620a78dcd1118b4f2b"
+  },
+  {
+    "kind": "model",
+    "repo": "galogm/IGNN",
+    "revision": "7a1bb0adb3ccb78e193276e181cbf8d2090ed61f",
+    "path": "ignn/modules/GCNConv.py",
+    "filename": "ignn/modules/GCNConv.py",
+    "url": "https://raw.githubusercontent.com/galogm/IGNN/7a1bb0adb3ccb78e193276e181cbf8d2090ed61f/ignn/modules/GCNConv.py",
+    "bytes": 10413,
+    "git_blob": "a7c303358449bbfee7192d689d6e562f07007870",
+    "sha256": "c70b3656d99ba46d6f249a6296b69b269fe70472301098127bdb45e57876d7a8"
+  },
+  {
+    "kind": "model",
+    "repo": "galogm/IGNN",
+    "revision": "7a1bb0adb3ccb78e193276e181cbf8d2090ed61f",
+    "path": "ignn/models/__init__.py",
+    "filename": "ignn/models/__init__.py",
+    "url": "https://raw.githubusercontent.com/galogm/IGNN/7a1bb0adb3ccb78e193276e181cbf8d2090ed61f/ignn/models/__init__.py",
+    "bytes": 37,
+    "git_blob": "84a47a756f13e8d2df3f93bb6df5c64adbe03b46",
+    "sha256": "8d36157a278b465f4a6cd5efaeb6b044a7a41a936ca0da89c213c43287fcc7af"
+  },
+  {
+    "kind": "model",
+    "repo": "galogm/IGNN",
+    "revision": "7a1bb0adb3ccb78e193276e181cbf8d2090ed61f",
+    "path": "ignn/models/IGNN.py",
+    "filename": "ignn/models/IGNN.py",
+    "url": "https://raw.githubusercontent.com/galogm/IGNN/7a1bb0adb3ccb78e193276e181cbf8d2090ed61f/ignn/models/IGNN.py",
+    "bytes": 11647,
+    "git_blob": "6fd48f61d3aa6c49d00babb7d748d53c9c1a0931",
+    "sha256": "589675fa2af6adfd4b59cbfc2f27b07675f54868a5c6a77deb1b2b923e9bc4aa"
+  },
+  {
+    "kind": "model",
+    "repo": "galogm/IGNN",
+    "revision": "7a1bb0adb3ccb78e193276e181cbf8d2090ed61f",
+    "path": "ignn/configs/__init__.py",
+    "filename": "ignn/configs/__init__.py",
+    "url": "https://raw.githubusercontent.com/galogm/IGNN/7a1bb0adb3ccb78e193276e181cbf8d2090ed61f/ignn/configs/__init__.py",
+    "bytes": 59,
+    "git_blob": "17aa3baa472fc6f2b6420685a7984ce854cc0b10",
+    "sha256": "e43c6d204485001b0e775e8c7520b8496c2d94c454ce1ab9b10b059e0463ce1a"
+  },
+  {
+    "kind": "model",
+    "repo": "galogm/IGNN",
+    "revision": "7a1bb0adb3ccb78e193276e181cbf8d2090ed61f",
+    "path": "ignn/configs/Conf.py",
+    "filename": "ignn/configs/Conf.py",
+    "url": "https://raw.githubusercontent.com/galogm/IGNN/7a1bb0adb3ccb78e193276e181cbf8d2090ed61f/ignn/configs/Conf.py",
+    "bytes": 1210,
+    "git_blob": "451111202ef9d3eaa36bbef6cab59969041181c8",
+    "sha256": "eb73897d38488aeb73ee9c32f10566d33f21b8a07909b147654e0c128f404694"
+  }
+]

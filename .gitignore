@@ -17,3 +17,14 @@ replay/
 data-extra/
 v4logs/
 archive/v3-raw-results.zip
+
+data-extra-v5/
+upstream-v5/
+cache-v5-ignn/
+v5logs/
+results/v5/
+results/v5_neural/
+results/v5_upstream/
+archive/v5-core.zip
+archive/v5-neural.zip
+*.lock

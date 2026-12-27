@@ -1,0 +1,262 @@
+{
+  "archive_sha256": "7310b523261ef754d02348d095a784e23ec34acda669c3cb80c9305563212848",
+  "parts": [
+    {
+      "name": "v5-neural.zip.part000",
+      "bytes": 196608,
+      "sha256": "fdf4b2ebdfb6007fb0560a6084150c6fc7253f12126742dc2fa4fc314c2ef0b6"
+    },
+    {
+      "name": "v5-neural.zip.part001",
+      "bytes": 196608,
+      "sha256": "4dfd543349be0068cfb4e0fe67cde4f21ab3653ec9eb3d9d7bb7306af826df78"
+    },
+    {
+      "name": "v5-neural.zip.part002",
+      "bytes": 196608,
+      "sha256": "acd92e5835a86e612559c85c712e5928d115d5cf636a54ed3aa2edb09945162e"
+    },
+    {
+      "name": "v5-neural.zip.part003",
+      "bytes": 196608,
+      "sha256": "42c990e50b67fa69a3641af36b298a88037883ae09f27b3c39ca7c227ac03722"
+    },
+    {
+      "name": "v5-neural.zip.part004",
+      "bytes": 196608,
+      "sha256": "579be0cc634160af63f234a58d9c6c9e1866e05a7cc6bda71c61ca36e6c5262d"
+    },
+    {
+      "name": "v5-neural.zip.part005",
+      "bytes": 196608,
+      "sha256": "979487a6b5e15070ef357ffc8e1f492033553a13264e6eb212cf5eb59dcc35e6"
+    },
+    {
+      "name": "v5-neural.zip.part006",
+      "bytes": 196608,
+      "sha256": "b3d0e14550a45529656f3bd493266ed7542f8c8a4802f191a0463a1db2259d44"
+    },
+    {
+      "name": "v5-neural.zip.part007",
+      "bytes": 124175,
+      "sha256": "b2c3ae32ba6360399dc77d763b749e01e3faf8ff008a14a7a59ed1b14b367659"
+    }
+  ],
+  "members": [
+    {
+      "path": "results/v5_neural/Amazon-Computers.json.gz",
+      "bytes": 22183,
+      "sha256": "154fc790a8e916c3bace76706a0e4205d35a52f9c4109eecfde8460407270ac9"
+    },
+    {
+      "path": "results/v5_neural/Amazon-ratings.json.gz",
+      "bytes": 283350,
+      "sha256": "291d0cc77e1a1f1239aefc2bb513322827523f84f481fd88e23d6f5cfb61e713"
+    },
+    {
+      "path": "results/v5_neural/CiteSeer.json.gz",
+      "bytes": 27434,
+      "sha256": "a76b18c6cb7edb43ba28f4b9ee4cbd3b424764f76d474804c64c208712d15201"
+    },
+    {
+      "path": "results/v5_neural/Coauthor-CS.json.gz",
+      "bytes": 25083,
+      "sha256": "4f30cb091777a03d3b012d824643e14e558a79b1adbfdd757b1377cefb07e2db"
+    },
+    {
+      "path": "results/v5_neural/Cora.json.gz",
+      "bytes": 28195,
+      "sha256": "53d970e09fb3685eec5ee12d2308ca02d4fc991042f04e0a846401388302ff7d"
+    },
+    {
+      "path": "results/v5_neural/Minesweeper.json.gz",
+      "bytes": 97104,
+      "sha256": "e1af1dedad8c5a6ec89e30f579d29e8295d96a9312ae8c68242e048b1abde64d"
+    },
+    {
+      "path": "results/v5_neural/PubMed.json.gz",
+      "bytes": 22690,
+      "sha256": "0c55855a2f9cc7dd44fa62d195156307947987850747c50ef859766728a78601"
+    },
+    {
+      "path": "results/v5_neural/Questions.json.gz",
+      "bytes": 364034,
+      "sha256": "7be653bd7de8338e16a77dbdf531e85b86184640932054e9d3de5b7f363c4ed0"
+    },
+    {
+      "path": "results/v5_neural/Roman-empire.json.gz",
+      "bytes": 340282,
+      "sha256": "7dfa19b8daae5b70b3aef7665630af27dc8ce2b83052aee710891311f744f47f"
+    },
+    {
+      "path": "results/v5_neural/Tolokers.json.gz",
+      "bytes": 114760,
+      "sha256": "b64b5a3b71de68068fffe2efe52b9d7b94e65a62f26869191cfa7a108e5d06d0"
+    },
+    {
+      "path": "results/v5_neural/synthetic-00-00.json.gz",
+      "bytes": 4005,
+      "sha256": "2cc961a3c6abbf92a575a1450c7ea300e1cb71d30b79f0e727a3cda7de60b64c"
+    },
+    {
+      "path": "results/v5_neural/synthetic-00-16.json.gz",
+      "bytes": 3981,
+      "sha256": "d35893d37f42d88c48085d178a4fb53cbf7a2af10da934e74a54f19ea4d00616"
+    },
+    {
+      "path": "results/v5_neural/synthetic-01-00.json.gz",
+      "bytes": 4043,
+      "sha256": "58d5c7d1a21f7c12f37f4aec1c6b10d094bc04a85e32fe7779fad23c3bb2881d"
+    },
+    {
+      "path": "results/v5_neural/synthetic-01-16.json.gz",
+      "bytes": 3993,
+      "sha256": "04ecb5a27e66d4bf57376f2ac69803b6832b8673fb25e65092172dc1f30c6909"
+    },
+    {
+      "path": "results/v5_neural/synthetic-02-00.json.gz",
+      "bytes": 4056,
+      "sha256": "55f4cc89b6951299b6d7d71cd5228cf9defe8bae7d38c55757c66b3aa9d9bde3"
+    },
+    {
+      "path": "results/v5_neural/synthetic-02-16.json.gz",
+      "bytes": 4078,
+      "sha256": "6c7acc58421a3fceb10218066e58cf2242092ff76922aa5fafc8763182d31976"
+    },
+    {
+      "path": "results/v5_neural/synthetic-03-00.json.gz",
+      "bytes": 4049,
+      "sha256": "2e7aa8cef8dae8c0a747c4f73d15f3646984c99284277b7185d1dc46a0af249b"
+    },
+    {
+      "path": "results/v5_neural/synthetic-03-16.json.gz",
+      "bytes": 4117,
+      "sha256": "ea7277e53effdd860cc6a8756e9927f2cdc2c36bd836c77d513066160f885a0d"
+    },
+    {
+      "path": "results/v5_neural/synthetic-04-00.json.gz",
+      "bytes": 4090,
+      "sha256": "d1ebc8262294b74cfa997ace7424333b33ebdf82c934ee463607e68a49a13748"
+    },
+    {
+      "path": "results/v5_neural/synthetic-04-16.json.gz",
+      "bytes": 4077,
+      "sha256": "aa429ac18cf804dc8d0302d7e005768636eb8dfb648f538a167b7bcad78ea2b0"
+    },
+    {
+      "path": "results/v5_neural/synthetic-05-00.json.gz",
+      "bytes": 3958,
+      "sha256": "b35caccb3b5dd331f87a188cc63008ea5fd495e9e472a7f02584b3e07b6c2fd2"
+    },
+    {
+      "path": "results/v5_neural/synthetic-05-16.json.gz",
+      "bytes": 4071,
+      "sha256": "2cb97e386daa7ce13c03e72ca669499a8ed0240ec3348999f96bf42423f9610e"
+    },
+    {
+      "path": "results/v5_neural/synthetic-06-00.json.gz",
+      "bytes": 4101,
+      "sha256": "e2a87fb5adfe2e74680362f03d1863f5895e2fa76a1913cce3d5b0024b3d18c1"
+    },
+    {
+      "path": "results/v5_neural/synthetic-06-16.json.gz",
+      "bytes": 4104,
+      "sha256": "5158073f073810b6ff10c7d676c2be3aa90de1a3690d93901dff95ec9f61b07d"
+    },
+    {
+      "path": "results/v5_neural/synthetic-07-00.json.gz",
+      "bytes": 4063,
+      "sha256": "a0bf37bc83f273df7f705e6c1de8baedcd3f3fa2b9a7015d9c38317376e3f00d"
+    },
+    {
+      "path": "results/v5_neural/synthetic-07-16.json.gz",
+      "bytes": 4102,
+      "sha256": "4a78d8f90b0699d9b9ec3aac60067b377be6407988707d5833d51fd317c8e85e"
+    },
+    {
+      "path": "results/v5_neural/synthetic-08-00.json.gz",
+      "bytes": 4016,
+      "sha256": "24b8d689a50f0db3f380412e395adfa31fec1aee74966412897613e201b9b9c7"
+    },
+    {
+      "path": "results/v5_neural/synthetic-08-16.json.gz",
+      "bytes": 4081,
+      "sha256": "2c6e740fa6daed91759a6e77b9396bfe0410ac826b5de409bfea7e2d7f4fc1e6"
+    },
+    {
+      "path": "results/v5_neural/synthetic-09-00.json.gz",
+      "bytes": 4054,
+      "sha256": "6c9fa3e1b6112f26e7b1e8e1c5ba3d3375a77ad4df934e9e0c96a1acb2c4933a"
+    },
+    {
+      "path": "results/v5_neural/synthetic-09-16.json.gz",
+      "bytes": 4033,
+      "sha256": "2b24fb00556a9b1b4f94607939c3ac52ef369556b64d02849d9ab73f04233c65"
+    },
+    {
+      "path": "results/v5_neural/synthetic-10-00.json.gz",
+      "bytes": 3923,
+      "sha256": "3438b48076ed4c5bf456310bd8fd8a866bdaaf3a9de86056c4f255fbfceb9620"
+    },
+    {
+      "path": "results/v5_neural/synthetic-10-16.json.gz",
+      "bytes": 3992,
+      "sha256": "11d57dbe8b38b488e112324351381ad0a97e2ae27459d8a76fe8e6bccbd2ae0d"
+    },
+    {
+      "path": "results/v5_neural/synthetic-11-00.json.gz",
+      "bytes": 3704,
+      "sha256": "522f63c0ede287a180da80dc44f9adc749c5e62010b29e6489cfe4209888d4a6"
+    },
+    {
+      "path": "results/v5_neural/synthetic-11-16.json.gz",
+      "bytes": 3784,
+      "sha256": "3bf76ea91020319c0f97d4b0edfb6d50cbddf3f94239eb6c4f046df8f786e0c6"
+    },
+    {
+      "path": "results/v5_upstream/Amazon-ratings-GPR-GNN.json.gz",
+      "bytes": 7284,
+      "sha256": "5d250e50c28563633d74bd5b5c72c442de348e801576b68003d5e5bfea57b235"
+    },
+    {
+      "path": "results/v5_upstream/Amazon-ratings-SGFormer.json.gz",
+      "bytes": 7241,
+      "sha256": "cc145305d1cbb2ee245878525ac771f3f31d629121401662006393299bcc5b4b"
+    },
+    {
+      "path": "results/v5_upstream/Amazon-ratings-c-IGNN.json.gz",
+      "bytes": 7288,
+      "sha256": "8f40d4474ff52e42f8031e9108b367264e6682f5553f47c65e204e2b5282bea6"
+    },
+    {
+      "path": "results/v5_upstream/CiteSeer-GPR-GNN.json.gz",
+      "bytes": 6985,
+      "sha256": "770c83dff4fbc7d52ccfc1d922704e6ef0afc1e4057ca40995d3a0941115394d"
+    },
+    {
+      "path": "results/v5_upstream/CiteSeer-SGFormer.json.gz",
+      "bytes": 6928,
+      "sha256": "aca88b5796334a04fccbbe469ac6f049a98725dde62ec5156a883a5f75629679"
+    },
+    {
+      "path": "results/v5_upstream/Cora-GPR-GNN.json.gz",
+      "bytes": 7041,
+      "sha256": "0f0833fa3ad2942c2bfe050dd7fed1bfda8299cc43549860d25852677b52f4b1"
+    },
+    {
+      "path": "results/v5_upstream/Cora-SGFormer.json.gz",
+      "bytes": 7069,
+      "sha256": "d039f28e1977a8b4a02e64924c86c1ddc9679d7547dc5d8ce8d06abdf6fd8896"
+    },
+    {
+      "path": "results/v5_upstream/Roman-empire-GPR-GNN.json.gz",
+      "bytes": 11271,
+      "sha256": "b9fcfbab9f76d1b614c4c5534ce3aba9595cab89d4b02c426511217463a39085"
+    },
+    {
+      "path": "results/v5_upstream/Roman-empire-SGFormer.json.gz",
+      "bytes": 10924,
+      "sha256": "4ba60d5513269a4ede32c1eca1dec3eb0e09e5a278de15d20411a6b7669827fd"
+    }
+  ]
+}

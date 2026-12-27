@@ -1,51 +1,50 @@
-# When Do Edges Help?
-**Degree-preserving diagnostics and null-guided representation selection under scarce node labels**
+# When Beating Randomized Edges Is Not Enough
 
-Research artifact, V4 review (2026-12-27). Target journal: Knowledge and Information Systems (KAIS). This is a research draft, not a submitted or accepted paper.
+**Diagnosing graph propagation under scarce node labels — V5 research review artifact (2026-12-27).**
+
+Target: *Knowledge and Information Systems* (KAIS). This repository is a research artifact, not a submitted or accepted publication.
 
 ## Research question
 
-A graph model can outperform a randomized graph and still perform worse than a feature-only model. We separately measure the net value of graph propagation (original versus raw attributes) and the value of the observed edge arrangement (original versus degree-preserving null). V4 asks whether a null-aware validation rule (Gate75) actually adds predictive value to ordinary validation-based selection.
+Beating a randomized graph is not equivalent to beating raw node attributes. Let F0 be the raw classifier's test macro-F1, Fo the observed-filter score, and Fn the mean randomized-filter score. The paired diagnostic is B = Fo − F0, E = Fo − Fn, L = F0 − Fn, hence E = B + L. E can be positive when B is negative. The follow-up examines its frequency, practical magnitude, sensitivity to the null family, and whether null validation evidence improves model selection beyond existing graph-signal diagnostics.
 
-## Measured results
+## Verified core V5 result
 
-| V4 scope | Count |
+| Follow-up design | Count |
 |---|---:|
-| Named benchmark graphs | 8 |
-| New factorial synthetic graphs | 48 |
-| Paired graph/split/budget cases | 256 |
-| Selected classifier records | 6,016 |
-| Classifier candidate fits | 12,032 |
-| Selected neural audit records | 24 |
-| Neural candidate fits | 144 |
-| Unit tests passed | 21 |
+| Named benchmarks | 10 (2 new to the study) |
+| New independent factorial graphs | 288 (192 plain + 96 degree-heterogeneous) |
+| Matched core cases | 696 |
+| Selected core classifier records | 7,440 |
+| Core candidate fits | 14,880 |
+| MLP / official-split candidate fits | 2,484 |
+| Author-code candidate fits | 162 |
+| All V5 candidate fits | 17,526 |
+| Automated tests | 27 |
 
-CiteSeer at 20 training/10 validation labels per class: mean two-hop net benefit -2.7 percentage points (pp) macro-F1, versus +27.0 pp against the mean degree-preserving random graph score. The same direction pattern occurs on 39/160 named benchmark and 20/96 factorial synthetic cases. These are dependent descriptive cases, not population prevalence estimates.
+- Degree-null sign reversal (E > 0, B < 0): **147/696** cases, or 147/537 positive edge contrasts; 34 cases have both signed magnitudes above 5 pp.
+- Edge-count-only null: 134 reversals; 80 cases change edge-contrast sign relative to the degree-preserving comparator.
+- CiteSeer 20/10 labels: B ≈ −2.0 pp, E ≈ +27.6 pp, L ≈ +29.6 pp.
+- Binary Gate75 relative to ordinary validation selection: −0.83 pp benchmark, −0.25 pp plain SBM, −0.01 pp degree-heterogeneous. No consistent incremental gain from null evidence after transfer calibration.
+- NTV and NSV from Luan et al. (2024) are implemented and compared on prediction outcomes. Available-label NSV is undefined in 34/120 benchmark cases under the scarce-label protocol.
+- Two benchmark graph identities not used in development (Amazon-Computers and Coauthor-CS), and all V5 synthetic graph realizations, are new. Familiar graph masks can overlap with earlier masks. Results are conditional on the studied pipelines and panels.
 
-Gate75 versus conventional validation: **+0.13 pp mean difference**, 11 improvements, 235 ties, 10 losses. The gate is not convincingly superior; a negative-control ensemble is principally a diagnostic in this study. See the manuscript and [verified summaries](results/v4_summary/).
+The earlier four-representation V4 experiment and compact V3 architecture results are preserved as development and historical material. V5 matched nonlinear and upstream model-class comparisons are reported separately from the 14,880 core fits. We do not claim a leaderboard replication, a new GNN architecture, causal identification, or a population-wide advantage.
 
-![Gate75 differences](results/v4_summary/gate_benchmark.png)
+## Artifact
 
-The V3 compact c-IGNN predicted the same class in 4,999/5,000 Amazon-ratings test instances. Under the revised V4 protocol (new splits and val labels, six profiles, two model seeds), the original graph variant reached 20.4% macro-F1 and predicted all five classes in each of six selected cases. Identity variant 19.0%, rewired 18.8%, MLP 18.7%. Multiple elements of the training protocol changed; no isolated architecture gain is claimed.
+- [V5 frozen protocol](docs/V5_PROTOCOL.md) — committed before follow-up fitting.
+- [Optional c-IGNN author-code protocol](docs/V5_IGNN_AUDIT.md).
+- [V5 summaries](results/v5_summary/) — graph-level, case-level (cases.csv.gz) and policy comparisons; exact raw records are available by restoring the lossless checked archives.
+- [Manuscript PDF](manuscript/kais/main.pdf), [LaTeX](manuscript/kais/main.tex), generated tables and figures.
+- [Response to simulated reviews](docs/RESPONSE_TO_SIMULATED_REVIEW_V5.md).
+- [Portuguese guide](docs/GUIA_V5_PT.md).
+- Pinned dataset and upstream-source manifests: data_manifest.json, data_extra_manifest.json, data_v5_manifest.json. Third-party raw inputs and author code are fetched from their pinned upstream repositories, not redistributed.
+- Prior result records and protocols remain in the repository. V4 predictions are the only development targets used for the V5 calibration.
 
-![Synthetic contrasts](results/v4_summary/synthetic_factorial.png)
+## Reproduce
 
-## Artifact layout
-
-- `benchmark/`, `scripts/`, `tests/`: implemented diagnostics, historical architecture comparisons, selection policy, reproducibility/audit scripts.
-- `results/v4/`: 56 compressed JSON graph records; contains exact train/validation/test indices, candidate validation scores, selected validation/test predictions, null metadata and policies.
-- `results/v4_cignn_audit.json.gz`: exact V3 collapse audit and 24 newly selected neural records.
-- `results/v4_summary/`: machine-readable tables, verification outputs and plots.
-- `results/verified/`: historical V3 aggregates and figures.
-- `archive/`: lossless historical V3 raw experiment archive split into checked parts; restore with `python -m scripts.restore_v3`.
-- `manuscript/kais/`: V4 manuscript, LaTeX source, generated tables and figures. The unmodified Springer class files are available from [Springer Nature LaTeX author support](https://www.springernature.com/gp/authors/campaigns/latex-author-support); not redistributed in this public repository. The separate Overleaf package includes the original template.
-- `docs/`: fixed V4 protocol, response to simulated review, notes in Portuguese, provenance and logs.
-- `data_manifest.json`, `data_extra_manifest.json`: pinned upstream sources and hashes. Raw benchmark datasets are obtained upstream, not redistributed.
-
-## Reproduce in a clean Linux environment
-
-Python 3.12. CPU dependencies are pinned.
-
+Python 3.12, CPU. One-thread execution reduces platform-dependent parallel variation. From the repo root:
 ```bash
 python3.12 -m venv .venv
 source .venv/bin/activate
@@ -53,31 +52,50 @@ pip install torch==2.5.0 --index-url https://download.pytorch.org/whl/cpu
 pip install -r requirements-study.txt
 export PYTHONHASHSEED=42 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
 python -m unittest discover -s tests -v
+python -m scripts.restore_v5
+python -m scripts.replay_v5
+```
+The core replay verifies two independently executed synthetic fixtures against archived records, excluding resource measurements. To rerun all empirical analyses, fetch the inputs:
+```bash
 python -m scripts.download_data
 python -m scripts.download_extra
-python -m scripts.restore_v3
-python -m scripts.verify_v4 --data data --extra data-extra --results results
-python -m scripts.make_v4_tables
+python -m scripts.download_v5
+# Recalculate metrics/decisions from archived predictions.
+python -m scripts.analyze_v5 --data data
+python -m scripts.verify_v5_neural --data data
+python -m scripts.make_v5_tables
 ```
-
-For independent replay (keep published results unchanged):
-
+To regenerate the fresh core records in a separate location:
 ```bash
-for graph in Cora CiteSeer PubMed Roman-empire Amazon-ratings Minesweeper Tolokers Questions; do
-  python -m scripts.run_v4 --dataset "$graph" --data data --extra data-extra --output replay/v4
+for graph in Cora CiteSeer PubMed Roman-empire Amazon-ratings Minesweeper Tolokers Questions Amazon-Computers Coauthor-CS; do
+  python -m scripts.run_v5 --data data --dataset "$graph" --out replay/v5
+done
+for shard in 0 1 2 3 4 5 6 7; do
+  python -m scripts.run_v5 --data data --shard "$shard" --out replay/v5
+done
+```
+Nonlinear and official split checks:
+```bash
+for graph in Cora CiteSeer PubMed Roman-empire Amazon-ratings Minesweeper Tolokers Questions Amazon-Computers Coauthor-CS; do
+  python -m scripts.run_v5_mlp --data data --dataset "$graph" --out replay/v5_neural
 done
 for shard in 0 1 2 3; do
-  python -m scripts.run_v4 --synthetic-shard "$shard" --data data --extra data-extra --output replay/v4
+  python -m scripts.run_v5_mlp --data data --shard "$shard" --out replay/v5_neural
 done
-# Neural audit also needs V3 predictions, restored above.
-mkdir -p replay/modern
-cp -a results/modern/Amazon-ratings replay/modern/
-python -m scripts.audit_cignn_v4 --data data --results replay
-python -m scripts.verify_v4 --data data --extra data-extra --results replay
 ```
-
-Historical V3 protocol: [docs/MODERN_PROTOCOL.md](docs/MODERN_PROTOCOL.md). Current pre-run V4 design: [docs/V4_PROTOCOL.md](docs/V4_PROTOCOL.md). Details of the new code, limitations and classification metrics are explained in [Portuguese](docs/GUIA_V4_PT.md).
+Upstream model classes (optional additional dependencies). Use the installed torch 2.5.0 CPU wheels; do not upgrade torch implicitly. The upstream IGNN package declares audio/vision deps that are unused by the evaluated graph path.
+```bash
+pip install --no-index --find-links https://data.pyg.org/whl/torch-2.5.0+cpu.html torch_sparse==0.6.18+pt25cpu torch_scatter==2.1.2+pt25cpu
+pip install --no-deps -r requirements-v5-upstream.txt
+for graph in Cora CiteSeer Roman-empire Amazon-ratings; do
+  for model in GPR-GNN SGFormer; do
+    python -m scripts.run_v5_upstream --data data --dataset "$graph" --model "$model" --out replay/v5_upstream
+  done
+done
+python -m scripts.run_v5_ignn --data data --out replay/v5_upstream --cache replay/fresh-ignn-cache
+```
+The IGNN cache must be a fresh or exclusively script-generated directory. The original upstream class/forward code is byte-verified, but the external harness uses this study's masks, profile grid and validation metric instead of the published recipe. For a full replay analysis, assemble the replay outputs under a fresh results root with the historical V4 development records and run the analysis script using its --results parameter. Timings are descriptive and CPU/platform differences can affect floating-point scores.
 
 ## Responsible release
 
-Authors and contributor roles, affiliations, funding, conflicts, licenses and further AI assistance require confirmation before journal submission. No author order, accepted publication, DOI, statistical superiority or universal architecture ranking is asserted. The current review artifact uses compact independent implementations of modern models and explicitly distinguishes them from official training recipes. See [LICENSE_PENDING.md](LICENSE_PENDING.md) and [docs/NOTICE.md](docs/NOTICE.md).
+Author identities, contributor roles, funding, competing interests, affiliations, licensing, DOI and the final AI disclosure require verification and approval. No license is granted by this review artifact beyond applicable law and any separately licensed upstream material. The manuscript is not ready for unverified authorship declarations or submission without independent author review.

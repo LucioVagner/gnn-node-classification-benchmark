@@ -1,0 +1,44 @@
+/workspace/scratch/b7c0538b7d34/gnn-node-classification-benchmark/.venv/lib/python3.12/site-packages/scipy/sparse/_index.py:145: SparseEfficiencyWarning: Changing the sparsity structure of a csr_matrix is expensive. lil_matrix is more efficient.
+  self._set_arrayXarray(i, j, x)
+/workspace/scratch/b7c0538b7d34/gnn-node-classification-benchmark/.venv/lib/python3.12/site-packages/scipy/sparse/_index.py:145: SparseEfficiencyWarning: Changing the sparsity structure of a csr_matrix is expensive. lil_matrix is more efficient.
+  self._set_arrayXarray(i, j, x)
+synthetic-00-00 degree_null 8301
+/workspace/scratch/b7c0538b7d34/gnn-node-classification-benchmark/.venv/lib/python3.12/site-packages/scipy/sparse/_index.py:145: SparseEfficiencyWarning: Changing the sparsity structure of a csr_matrix is expensive. lil_matrix is more efficient.
+  self._set_arrayXarray(i, j, x)
+synthetic-00-00 degree_null 8302
+/workspace/scratch/b7c0538b7d34/gnn-node-classification-benchmark/.venv/lib/python3.12/site-packages/scipy/sparse/_index.py:145: SparseEfficiencyWarning: Changing the sparsity structure of a csr_matrix is expensive. lil_matrix is more efficient.
+  self._set_arrayXarray(i, j, x)
+synthetic-00-00 degree_null 8303
+/workspace/scratch/b7c0538b7d34/gnn-node-classification-benchmark/.venv/lib/python3.12/site-packages/scipy/sparse/_index.py:145: SparseEfficiencyWarning: Changing the sparsity structure of a csr_matrix is expensive. lil_matrix is more efficient.
+  self._set_arrayXarray(i, j, x)
+synthetic-00-00 degree_null 8304
+/workspace/scratch/b7c0538b7d34/gnn-node-classification-benchmark/.venv/lib/python3.12/site-packages/scipy/sparse/_index.py:145: SparseEfficiencyWarning: Changing the sparsity structure of a csr_matrix is expensive. lil_matrix is more efficient.
+  self._set_arrayXarray(i, j, x)
+synthetic-00-00 uniform_null 8401
+/workspace/scratch/b7c0538b7d34/gnn-node-classification-benchmark/.venv/lib/python3.12/site-packages/scipy/sparse/_index.py:145: SparseEfficiencyWarning: Changing the sparsity structure of a csr_matrix is expensive. lil_matrix is more efficient.
+  self._set_arrayXarray(i, j, x)
+synthetic-00-00 uniform_null 8402
+DONE synthetic-00-00 2 0.47
+/workspace/scratch/b7c0538b7d34/gnn-node-classification-benchmark/.venv/lib/python3.12/site-packages/scipy/sparse/_index.py:145: SparseEfficiencyWarning: Changing the sparsity structure of a csr_matrix is expensive. lil_matrix is more efficient.
+  self._set_arrayXarray(i, j, x)
+/workspace/scratch/b7c0538b7d34/gnn-node-classification-benchmark/.venv/lib/python3.12/site-packages/scipy/sparse/_index.py:145: SparseEfficiencyWarning: Changing the sparsity structure of a csr_matrix is expensive. lil_matrix is more efficient.
+  self._set_arrayXarray(i, j, x)
+exact non-timing decoded equality synthetic-00-00
+synthetic-00-16 degree_null 8301
+/workspace/scratch/b7c0538b7d34/gnn-node-classification-benchmark/.venv/lib/python3.12/site-packages/scipy/sparse/_index.py:145: SparseEfficiencyWarning: Changing the sparsity structure of a csr_matrix is expensive. lil_matrix is more efficient.
+  self._set_arrayXarray(i, j, x)
+synthetic-00-16 degree_null 8302
+/workspace/scratch/b7c0538b7d34/gnn-node-classification-benchmark/.venv/lib/python3.12/site-packages/scipy/sparse/_index.py:145: SparseEfficiencyWarning: Changing the sparsity structure of a csr_matrix is expensive. lil_matrix is more efficient.
+  self._set_arrayXarray(i, j, x)
+synthetic-00-16 degree_null 8303
+/workspace/scratch/b7c0538b7d34/gnn-node-classification-benchmark/.venv/lib/python3.12/site-packages/scipy/sparse/_index.py:145: SparseEfficiencyWarning: Changing the sparsity structure of a csr_matrix is expensive. lil_matrix is more efficient.
+  self._set_arrayXarray(i, j, x)
+synthetic-00-16 degree_null 8304
+/workspace/scratch/b7c0538b7d34/gnn-node-classification-benchmark/.venv/lib/python3.12/site-packages/scipy/sparse/_index.py:145: SparseEfficiencyWarning: Changing the sparsity structure of a csr_matrix is expensive. lil_matrix is more efficient.
+  self._set_arrayXarray(i, j, x)
+synthetic-00-16 uniform_null 8401
+/workspace/scratch/b7c0538b7d34/gnn-node-classification-benchmark/.venv/lib/python3.12/site-packages/scipy/sparse/_index.py:145: SparseEfficiencyWarning: Changing the sparsity structure of a csr_matrix is expensive. lil_matrix is more efficient.
+  self._set_arrayXarray(i, j, x)
+synthetic-00-16 uniform_null 8402
+DONE synthetic-00-16 2 0.47
+exact non-timing decoded equality synthetic-00-16

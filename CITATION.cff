@@ -1,9 +1,9 @@
 cff-version: 1.2.0
 message: "This is a research review artifact, not an accepted publication. Confirm the author list with contributors before formal citation."
-title: "When Do Edges Help? Graph Utility Diagnostic and Benchmark"
+title: "When Beating Randomized Edges Is Not Enough: Graph Utility Diagnostic"
 type: software
 authors:
   - name: "gnn-node-classification-benchmark contributors"
-version: "4.0.0-review"
+version: "5.0.0-review"
 date-released: 2026-12-27
 repository-code: "https://github.com/LucioVagner/gnn-node-classification-benchmark"
