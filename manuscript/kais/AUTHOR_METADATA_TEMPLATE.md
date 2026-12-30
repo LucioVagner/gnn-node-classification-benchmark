@@ -1,6 +1,6 @@
 # Separate title-page and author metadata worksheet
 
-**Title:** When Do Edges Help? A Degree-Preserving Diagnostic for Node Classification with Limited Training Labels
+**Title:** When Beating Randomized Edges Is Not Enough: A Conditional Mechanism and Matched Evaluation of Graph Propagation
 
 Fill from author-approved information only; do not submit this uncompleted worksheet.
 

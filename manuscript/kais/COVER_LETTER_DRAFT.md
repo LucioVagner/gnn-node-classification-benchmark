@@ -2,11 +2,11 @@ Dear Editor,
 
 Please consider the manuscript “When Beating Randomized Edges Is Not Enough: A Conditional Mechanism and Matched Evaluation of Graph Propagation” for Knowledge and Information Systems.
 
-We investigate a graph-mining evaluation concern: superiority over randomized connectivity does not necessarily establish benefit over raw node attributes. We derive the conditional correct-class probability for a fixed nonnegative graph filter under Gaussian prototype features, including a finite same-degree counterexample. We examine the phenomenon in a separately specified scarce-label experiment and an extension on published partitions, using two distinct graph controls, nonlinear predictors and pinned author-code graph model classes. The evaluation reports both practical magnitudes and negative findings about model selection, rather than claiming architectural superiority.
+We study a graph-mining evaluation distinction: superiority over randomized connectivity does not establish benefit over raw node attributes. We derive a conditional correct-class probability for a fixed nonnegative graph filter with Gaussian prototype features, provide an explicit finite same-degree counterexample, and quantify strict and practical sign reversals across separately specified scarce-label, published-mask and five-initialization-seed experiments. The findings include negative evidence concerning incremental model-selection value, as well as sensitivity to the null family and validation-only candidate search. We make no claim to introduce graph randomization, feature-only baselines, or a new state-of-the-art architecture.
 
-The repository contains dated protocols, source manifests, exact compressed prediction records, generated tables and verification scripts. We believe the study is relevant to robust evaluation and practical methodology in graph mining.
+Versioned protocols, source manifests, candidate and selected predictions, and integrity-checked results are available in the accompanying repository. We believe the methodological question, mechanism and matched experimental design fit the journal's focus on knowledge discovery and learning.
 
-[Before sending: confirm that all authors approve the manuscript and submission, verify originality and exclusive submission, complete the declarations and author metadata, and review the journal's current policies.]
+[Before sending: verify authorship, all authors’ consent, originality/exclusive submission, funding, conflicts and contributions, rights, generative AI disclosure, and the portal's current manuscript requirements. Confirm that all descriptive claims agree with the version actually uploaded.]
 
 Sincerely,
 

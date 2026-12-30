@@ -1,0 +1,19 @@
+The archive contains 85/85 planned unit-seed cases, 2,490 candidate fits and 535 selected-condition records (each with both nested winners). All candidate validation scores and selected test metrics were recomputed from the recorded predictions. The expanded grid selected one of the added profiles in 136/535 conditions; this is a validation result, not evidence of better generalization.
+
+With the degree-preserving null, 14/85 expanded-grid case-seeds show a strict reversal (0 exceed both five-point margins). Across 17 complete units the seed-mean contrasts reverse in 2, including 0 with both margins above five points; 0 units show a strict reversal on every seed and 0 exceed both five-point margins on every seed. The corresponding restricted-grid seed-mean reversal count is 2/17. These counts describe algorithmic sensitivity with fixed masks and nulls.
+
+With the edge-count null, 11/85 expanded-grid case-seeds show a strict reversal (0 exceed both five-point margins). Across 17 complete units the seed-mean contrasts reverse in 2, including 0 with both margins above five points; 0 units show a strict reversal on every seed and 0 exceed both five-point margins on every seed. The corresponding restricted-grid seed-mean reversal count is 2/17. These counts describe algorithmic sensitivity with fixed masks and nulls.
+
+For the degree null, seed-mean reversal units are MLP on Actor, SGFormer on Texas under the restricted grid and SGFormer on Actor, SGFormer on Texas under the expanded grid. Equal counts need not imply the same units. Across seeds, the lack of any expanded-grid all-seed strict reversal in this panel limits claims of initialization robustness.
+
+For the uniform null, seed-mean reversal units are MLP on Actor, SGFormer on Texas under the restricted grid and SGFormer on Actor, SGFormer on Texas under the expanded grid. Equal counts need not imply the same units. Across seeds, the lack of any expanded-grid all-seed strict reversal in this panel limits claims of initialization robustness.
+
+Across complete expanded-grid units, the average within-unit seed standard deviations are 2.9, 2.7 and 2.3 pp for $B$, $E_d$ and $E_u$. The paired indicators agree between restricted and expanded search in 80/85 degree-null and 78/85 uniform-null case-seeds. The mean test-score changes by learner are shown in Table~\ref{tab:v7search}; larger grids need not improve test estimates.
+
+Graph-balanced descriptive means and graph-cluster percentile intervals are $B=+3.07$ [-8.78, +14.34], $E_d=+13.90$ [+0.08, +29.26], and $E_u=+15.52$ [+2.69, +29.66] pp. Resampling a five-graph panel is not external generalization evidence.
+
+Relative to the same-mask, same-seed feature-only MLP, the expanded observed author-code learner underperforms in 13/60 case-seeds; this separate contrast is not capacity-matched.
+
+For seed 42, the restricted grid was compared with 107 V6 condition records: 107 have exactly identical selected test predictions and 107 identical selected validation predictions. Maximum absolute test-score difference is 0.000000 pp.
+
+Two prespecified Texas fixtures were re-executed in separate processes with fresh output and separate c-IGNN caches. 2/2 passed the comparison of non-resource records (numeric tolerance $10^{-7}$). This checks local repeatability; external reproduction remains necessary.
