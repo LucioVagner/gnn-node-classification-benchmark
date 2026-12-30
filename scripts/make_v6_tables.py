@@ -70,4 +70,20 @@ def main():
     ax[0].set_ylabel("Observed − mean null (pp)")
     handles,labels=ax[1].get_legend_handles_labels();fig.legend(handles,labels,loc="lower center",ncol=5,frameon=False,fontsize=8)
     fig.tight_layout(rect=(0,.12,1,1));fig.savefig(F/"v6_official.pdf");plt.close(fig)
+    # Redraw the unchanged V5 interval estimates with reserved legend space.
+    z=pd.read_csv(Path("results/v5_summary/cluster_bootstrap.csv")).set_index(["group","metric"])
+    groups=["named","plain","heterogeneous"];labels=["Benchmark","SBM","Degree-heterog."]
+    methods=[("gate75_delta","Gate vs. validation"),("null_increment","Add null to cal. validation"),("null_increment_smooth","Add null to cal. val. + smoothness")]
+    fig,ax=plt.subplots(figsize=(6.9,3.3));colors=["#2F6690","#B34E2C","#3A7D67"]
+    for i,k in enumerate(groups):
+        for j,(method,label) in enumerate(methods):
+            r=z.loc[(k,method)];mean=100*r["mean"]
+            ax.errorbar(mean,i+(j-1)*.23,xerr=[[100*(r["mean"]-r.lo)],[100*(r.hi-r["mean"])]],fmt="o",capsize=3,color=colors[j],label=label if i==0 else None)
+    ax.axvline(0,color="#777777",lw=.8);ax.set_yticks(range(3),labels);ax.invert_yaxis()
+    ax.set_xlabel("Paired test macro-F1 difference (pp)",labelpad=6)
+    handles,labels=ax.get_legend_handles_labels()
+    fig.legend(handles,labels,loc="lower center",bbox_to_anchor=(.5,.015),ncol=1,frameon=False,fontsize=8)
+    fig.subplots_adjust(left=.23,right=.97,top=.96,bottom=.39)
+    fig.savefig(F/"v6_policy_intervals.pdf");plt.close(fig)
+
 if __name__=="__main__":main()

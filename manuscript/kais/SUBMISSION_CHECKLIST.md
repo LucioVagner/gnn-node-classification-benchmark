@@ -1,12 +1,15 @@
-# KAIS V5 submission checklist
+# KAIS V6 submission checklist
 
-- [x] Freeze the prospective V5 protocol before the new fits.
-- [x] Add two real benchmarks, 288 synthetic graphs, distinct nulls, smoothness baselines and graph-level resampling.
-- [x] Complete 14,880 core, 2,484 nonlinear/official and 162 upstream candidate fits; retain negative findings.
-- [x] Verify predictions/metrics, masks, archive integrity, two independent synthetic replay fixtures, and 27 automated tests.
-- [x] Rewrite the English manuscript around the diagnostic and explicitly limit the decision-policy claim.
+- [x] Preserve V5 protocol, empirical results and negative findings.
+- [x] Commit the V6 protocol before V6 outcomes.
+- [x] Derive conditional correct-class probabilities and a finite same-degree counterexample.
+- [x] Run independent conditional accuracy checks on 96 generated graphs.
+- [x] Add Actor, Texas and Chameleon-filtered; pin sources and masks.
+- [x] Confirm all 25 V6 official-split graph/model records, 1,616 candidate fits and both archive manifests; all prescribed cells are complete.
+- [x] Verify the 32 automated tests and two theory replay fixtures.
 - [ ] Independent author scientific verification and approval; confirm names, order, affiliation, author contributions, funding, competing interests and AI disclosures.
 - [ ] Verify repository sharing rights, contributor attribution and license, then consider archival DOI.
-- [ ] Verify journal's current scope, submission instructions, publication model and fees; select the subscription/non-open-access route if available and eligible.
-- [ ] Consider broader architecture tuning, external independent retraining and official-split nulls if reviewers need them.
+- [x] Verify KAIS scope and subscription publishing without APC on the journal site, 2026-12-30.
+- [ ] Confirm any portal-specific instructions and eligibility; the public journal instructions page did not provide detailed rules. Select subscription/non-open-access if eligible.
+- [ ] Consider independent external retraining with broader tuning, additional graph families and additional neural seeds.
 - [ ] Upload only after author verification; no submission or acceptance has occurred.

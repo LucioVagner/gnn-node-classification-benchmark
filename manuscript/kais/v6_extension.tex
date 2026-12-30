@@ -1,0 +1,85 @@
+\section{Conditional mechanism and independent published-partition extension}
+\subsection{An exact conditional signal-to-noise calculation}
+The arithmetic identity in Eq.~\eqref{eq:decomposition} distinguishes comparisons, but does not explain when they can disagree. Consider a fixed nonnegative filter $W$ with nonzero rows, conditional on labels and adjacency. Suppose $K$ classes and $X_i=\delta e_{y_i}+\varepsilon_i$, where the first $K$ coordinates are class prototypes, $\delta>0$, and $\varepsilon_i\sim\mathcal N(0,I_K)$ independently across nodes. The explanatory classifier predicts $\arg\max_k (WX)_{ik}$. It knows the prototype directions and is not fitted; neither it nor its conditional probabilities are claimed to be available to a practitioner with unknown labels.
+
+Write $m_{ik}=\sum_{j:y_j=k}W_{ij}$, $s_i^2=\sum_j W_{ij}^2$ and $t_i=\sum_j W_{ij}$. Conditional on $W,y$, the $K$ scores have independent Gaussian noises of variance $s_i^2$ within node $i$ (scores of different nodes need not be independent). With $\Phi$ and $\phi$ the standard Gaussian CDF and density, the conditional probability of correct classification is
+\begin{equation}
+p_i(W)=\int_{-\infty}^{\infty}\phi(z)
+ \prod_{k\ne y_i}\Phi\left(z+\frac{\delta(m_{iy_i}-m_{ik})}{s_i}\right)\,dz .
+\label{eq:conditional}
+\end{equation}
+Indeed, condition on the standardized noise in the correct class coordinate and require each independent competing score to be smaller. The graph's expected accuracy is $n^{-1}\sum_i p_i(W)$ by linearity, without independent-node assumptions. This is not expected macro-F1.
+
+For binary classes set $q_i=m_{iy_i}/t_i$ and $n_{\mathrm{eff},i}=t_i^2/s_i^2$. The difference of the two Gaussian coordinates has variance $2s_i^2$, hence
+\begin{equation}
+p_i(W)=\Phi\left[\frac{\delta}{\sqrt 2}(2q_i-1)\sqrt{n_{\mathrm{eff},i}}\right].
+\label{eq:binary}
+\end{equation}
+For raw features ($W=I$), $q_i=n_{\mathrm{eff},i}=1$. Therefore propagation improves the conditional probability at this node exactly when
+\begin{equation}
+ q_i>\frac 12+\frac{1}{2\sqrt{n_{\mathrm{eff},i}}}.
+\label{eq:threshold}
+\end{equation}
+This separates weighted class retention from squared-weight noise reduction. Degree alone does not determine either quantity for a two-hop operator; walks can collide at the same source, and the sum of squared combined weights determines feature-noise variance. A null can have a lower class-retention margin than the observed graph even when the observed margin is below the raw threshold. The multiclass criterion is pairwise through Eq.~\eqref{eq:conditional}, rather than a single homophily threshold.
+
+\paragraph{Finite witness with identical degrees.}
+Take two classes of four nodes each. In the observed graph, connect a cycle within each class and one cross-class perfect matching. In the control, connect one within-class matching in each class and two different cross-class perfect matchings (offsets zero and one modulo four). Both graphs are simple and 3-regular. For the signed class vector $v\in\{-1,+1\}^8$, $P=(A+I)/4$ satisfies $Pv=v/2$ on the observed graph and $Pv=0$ on the control. Thus for $W=P^2$, the signed class margin is class-aligned with magnitude $1/4$ on the observed graph and zero on the control. The observed row norm $s_i$ strictly exceeds $1/4$ because its diagonal entry is $1/4$ and it has positive off-diagonal entries. Consequently $0<(2q_i-1)\sqrt{n_{\mathrm{eff},i}}<1$ for all nodes. By Eq.~\eqref{eq:binary}, raw accuracy is strictly greater than observed accuracy, which is strictly greater than control accuracy, for every $\delta>0$. At $\delta=2$, the exact values are 92.14\%, 81.45\% and 50.00\% respectively. This constructed same-degree alternative is an existence witness, not an assertion about the mean of a randomized ensemble. The calculation is conditional and does not constitute a general classification theorem for trained GNNs.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.88\linewidth]{v6_mechanism.pdf}
+\caption{Binary conditional improvement boundary in Eq.~\eqref{eq:threshold} (left) and the explicit two-graph degree-preserving witness (right). The graph probabilities are exact for the Gaussian prototype model, not trained model macro-F1.}
+\label{fig:v6mechanism}
+\end{figure}
+
+\subsection{Independent mechanism check on generated graphs}
+The V6 protocol was committed before the follow-up outcomes, but after inspecting V5. We use 96 new 480-node, three-class graphs: four plain and four degree-heterogeneous realizations per V5 factorial cell, with independent construction seeds. For each graph compare identity, observed $P^2$, four degree-preserving and four exact-edge-count null filters. We evaluate Eq.~\eqref{eq:conditional} with 64-point Gauss--Hermite quadrature and independently draw 64 Gaussian feature matrices per graph (paired across graph conditions). This checks the computation and graphical regime, not a test of training generalization. Each of the ten conditions per graph has 64 draws; these are dependent within graph and never counted as independent graph realizations.
+
+Across the 960 graph-condition calculations, mean absolute discrepancy between conditional expected accuracy and Monte Carlo accuracy is 0.233 percentage points (maximum 2.69 pp). Degree-null reversals occur on 22/96 graphs and edge-count-null reversals on 21/96; none exceeds five points in both directions. These modest magnitudes are important. Under strong features, $h=.1$, degree target 6, the mean observed versus raw difference is $-20.55$ pp for the plain generator and $-19.68$ pp for the degree-heterogeneous generator, yet the observed versus degree-null means are $+1.29$ and $+1.82$ pp. At target degree 18 the corresponding net means become positive. The numerical experiment supports a plausible conditional mechanism for the trained-study pattern, not an equivalence between expected accuracy and learned macro-F1.
+
+\begin{table}[ht]
+\centering
+\caption{Independent V6 prototype experiment. Exact conditional expected accuracy differences in pp, mean by generator; Rev. indicates strict reversals, not significance.}
+\label{tab:theory}
+\input{v6_theory.tex}
+\end{table}
+
+\subsection{Published partitions, new graphs and balanced null ensembles}
+The earlier V5 official-split check did not use matched random controls. The extension uses Cora, CiteSeer and PubMed (one public mask each), Roman-empire, Minesweeper, and three additional graph identities: Actor, Texas \citep{pei}, and duplicate-filtered Chameleon \citep{platonov}. The last five graphs use their first three published masks. Actor represents co-occurrence, Texas university webpages and Chameleon a filtered Wikipedia network; they broaden but do not exhaust application domains. We use actual mask sizes, not nominal percentages. The small Texas panel has a missing fitting class in each of the three evaluated partitions; the same published masks are retained, and macro-F1 uses all known classes, including a class not represented by fitting labels. Data source commits and exact bytes are pinned, no revised source inputs are redistributed.
+
+For each LR case fit raw, observed Hop2 and observed Concat, with both null families having 12 realizations (new seeds 9301--9312 and 9401--9412). Use the same $C$ grid and validation-only selection as V5. On Cora, CiteSeer, Actor, Texas and Chameleon-filtered the fixed-filter MLP uses the V5 four profiles, raw, observed, Concat, and the first two controls per family. Thus each within-model null-family comparison uses equal counts. We record individual null performance, standard deviations, empirical prefix sensitivity and practical magnitude thresholds irrespective of the sign of the effect.
+
+The same five-graph subset is specified for pinned GPR-GNN and SGFormer classes, with the first two controls per family, identity/no explicit edges and observed connectivity. c-IGNN is specified on Texas and Chameleon-filtered. The common external harness uses two profiles (32,.25,.005) and (64,.5,.01), seed 42, maximum 80 epochs, patience 12, the same validation metric and optimizer as V5. Predictors are matched within architecture, not identical in parameter count across architecture; SGFormer retains its global branch even with no explicit edges. The term identity in these models therefore refers to the explicit-edge ablation, not independent-node feature-only prediction. We also retain comparison against the feature-only MLP, treating this as a separate cross-family contrast.
+
+\begin{table}[ht]
+\centering
+\caption{Published masks in the V6 extension. Fitting/validation/test values refer to the actual partition sizes; classes are the full dataset labels.}
+\label{tab:v6masks}
+\setlength{\tabcolsep}{3pt}
+\input{v6_masks.tex}
+\end{table}
+
+\subsection{Matched published-partition findings}
+\input{v6_official_narrative.tex}
+
+\begin{table}[ht]
+\centering
+\caption{V6 official-mask diagnostic summaries. $B$ is observed minus raw (or within-architecture identity), $E_d,E_u$ observed minus respective null mean, in macro-F1 pp. Counts are matched masks per learner, not independent graphs. Parenthesized counts exceed both five-point margins.}
+\label{tab:v6official}
+\setlength{\tabcolsep}{3.5pt}
+\input{v6_official.tex}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Published-partition author-code sensitivity by model and dataset. $B,E_d,E_u$ compare within the same architecture and mask. Rev. counts strict degree-null reversals.}
+\label{tab:v6authors}
+\setlength{\tabcolsep}{3pt}
+\input{v6_authors.tex}
+\end{table}
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.93\linewidth]{v6_official.pdf}
+\caption{Matched V6 official-mask contrasts. Points represent masks, not independent datasets; orange points are strict reversals.}
+\label{fig:v6official}
+\end{figure}
