@@ -58,7 +58,7 @@ for graph in Texas Chameleon-filtered; do
 done
 ```
 
-The audit requires V6 records for prefix comparisons. Copy the restored V6 official/author blocks into the fresh analysis root to assess a rerun. CI includes a fresh Texas MLP seed-43 fit; check the run's reported prediction agreement, not only the pass/fail badge. Independently executed results can differ across software/hardware. The local re-execution fixtures do not substitute for independent human verification.
+The audit requires V6 records for prefix comparisons. Copy the restored V6 official/author blocks into the fresh analysis root to assess a rerun. CI includes a fresh Texas MLP seed-43 fit; the [completed CI reproduction](docs/V7_CI_REPORT.md) reports exactly matching predictions for all 14 condition/grid winners, with zero test-F1 difference. Check the run's reported prediction agreement, not only the pass/fail badge. Independently executed results can differ across software/hardware. The local re-execution fixtures do not substitute for independent human verification.
 
 ## Verified V6 extension (separate from V5)
 
