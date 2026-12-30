@@ -1,0 +1,27 @@
+{
+  "theory_graphs": 96,
+  "theory_conditions": 960,
+  "theory_draws_per_condition": 64,
+  "mc_abs_error_mean": 0.0023313540388736186,
+  "mc_abs_error_max": 0.026873196072553784,
+  "theory_reversals_degree": 22,
+  "theory_reversals_uniform": 21,
+  "official_files": 25,
+  "official_cases_by_model": {
+    "LR": 18,
+    "MLP": 11,
+    "GPR-GNN": 11,
+    "SGFormer": 11,
+    "c-IGNN": 6
+  },
+  "candidate_fits": {
+    "LR": 972,
+    "MLP": 308,
+    "GPR-GNN": 132,
+    "SGFormer": 132,
+    "c-IGNN": 72
+  },
+  "total_candidate_fits": 1616,
+  "convergence_warnings": 0,
+  "missing": []
+}

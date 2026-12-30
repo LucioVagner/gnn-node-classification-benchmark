@@ -1,0 +1,53 @@
+/workspace/scratch/b7c0538b7d34/gnn-node-classification-benchmark/.venv/lib/python3.12/site-packages/scipy/sparse/_index.py:145: SparseEfficiencyWarning: Changing the sparsity structure of a csr_matrix is expensive. lil_matrix is more efficient.
+  self._set_arrayXarray(i, j, x)
+THEORY 96 960 {'rev_degree': 22, 'rev_uniform': 21, 'rev1_degree': 6, 'rev5_degree': 0, 'rev1_uniform': 7, 'rev5_uniform': 0} MC mean/max error 0.0023313540388736186 0.026873196072553784
+verified Actor LR
+verified Actor MLP
+/workspace/scratch/b7c0538b7d34/gnn-node-classification-benchmark/.venv/lib/python3.12/site-packages/scipy/sparse/_index.py:145: SparseEfficiencyWarning: Changing the sparsity structure of a csr_matrix is expensive. lil_matrix is more efficient.
+  self._set_arrayXarray(i, j, x)
+verified Chameleon-filtered LR
+verified Chameleon-filtered MLP
+/workspace/scratch/b7c0538b7d34/gnn-node-classification-benchmark/.venv/lib/python3.12/site-packages/scipy/sparse/_index.py:145: SparseEfficiencyWarning: Changing the sparsity structure of a csr_matrix is expensive. lil_matrix is more efficient.
+  self._set_arrayXarray(i, j, x)
+verified CiteSeer LR
+verified CiteSeer MLP
+/workspace/scratch/b7c0538b7d34/gnn-node-classification-benchmark/.venv/lib/python3.12/site-packages/scipy/sparse/_index.py:145: SparseEfficiencyWarning: Changing the sparsity structure of a csr_matrix is expensive. lil_matrix is more efficient.
+  self._set_arrayXarray(i, j, x)
+verified Cora LR
+verified Cora MLP
+/workspace/scratch/b7c0538b7d34/gnn-node-classification-benchmark/.venv/lib/python3.12/site-packages/scipy/sparse/_index.py:145: SparseEfficiencyWarning: Changing the sparsity structure of a csr_matrix is expensive. lil_matrix is more efficient.
+  self._set_arrayXarray(i, j, x)
+verified Minesweeper LR
+/workspace/scratch/b7c0538b7d34/gnn-node-classification-benchmark/.venv/lib/python3.12/site-packages/scipy/sparse/_index.py:145: SparseEfficiencyWarning: Changing the sparsity structure of a csr_matrix is expensive. lil_matrix is more efficient.
+  self._set_arrayXarray(i, j, x)
+verified PubMed LR
+/workspace/scratch/b7c0538b7d34/gnn-node-classification-benchmark/.venv/lib/python3.12/site-packages/scipy/sparse/_index.py:145: SparseEfficiencyWarning: Changing the sparsity structure of a csr_matrix is expensive. lil_matrix is more efficient.
+  self._set_arrayXarray(i, j, x)
+verified Roman-empire LR
+/workspace/scratch/b7c0538b7d34/gnn-node-classification-benchmark/.venv/lib/python3.12/site-packages/scipy/sparse/_index.py:145: SparseEfficiencyWarning: Changing the sparsity structure of a csr_matrix is expensive. lil_matrix is more efficient.
+  self._set_arrayXarray(i, j, x)
+verified Texas LR
+verified Texas MLP
+verified Actor GPR-GNN
+verified Actor SGFormer
+verified Chameleon-filtered GPR-GNN
+verified Chameleon-filtered SGFormer
+verified Chameleon-filtered c-IGNN
+verified CiteSeer GPR-GNN
+verified CiteSeer SGFormer
+verified Cora GPR-GNN
+verified Cora SGFormer
+verified Texas GPR-GNN
+verified Texas SGFormer
+verified Texas c-IGNN
+           n         b  e_degree  e_uniform       raw       obs    concat  null_sd_degree  null_sd_uniform  rev_degree  rev_uniform  rev1_degree  rev5_degree  rev1_uniform  rev5_uniform  null_sign_diff
+model                                                                                                                                                                                                    
+GPR-GNN   11 -0.032224  0.049648   0.070980  0.401849  0.369625       NaN        0.033508         0.017900           1            2            1            0             1             0               1
+LR        18 -0.033130  0.089832   0.099871  0.420320  0.387191  0.508161        0.018938         0.022326           5            5            5            0             5             2               0
+MLP       11 -0.062420  0.108658   0.108595  0.388983  0.326563  0.381277        0.019247         0.031331           3            3            1            0             2             0               2
+SGFormer  11 -0.020444  0.045482   0.026019  0.432670  0.412226       NaN        0.016558         0.020539           3            3            2            1             0             0               4
+c-IGNN     6  0.042671  0.043974   0.062838  0.420606  0.463276       NaN        0.023144         0.042820           0            1            0            0             1             1               2
+fits {'LR': 972, 'MLP': 308, 'GPR-GNN': 132, 'SGFormer': 132, 'c-IGNN': 72} warnings 0 missing []
+v6-official 25 8 1528063 fa6ced5682896b32cb3bfaee950961d2fb94929f089ec373993d585fa6ac18e3
+restored and verified theory 96
+restored and verified official 25

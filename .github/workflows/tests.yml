@@ -24,3 +24,5 @@ jobs:
       - run: python -m compileall -q benchmark scripts
       - run: python -m scripts.restore_v5 --block core
       - run: python -m scripts.replay_v5 --tolerant-floats
+      - run: python -m scripts.restore_v6
+      - run: python -m scripts.replay_v6_theory

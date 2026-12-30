@@ -1,0 +1,174 @@
+{
+  "archive_sha256": "fa6ced5682896b32cb3bfaee950961d2fb94929f089ec373993d585fa6ac18e3",
+  "expected_members": 25,
+  "complete": true,
+  "parts": [
+    {
+      "name": "v6-official.zip.part000",
+      "bytes": 196608,
+      "sha256": "55c6d66433ee424213df0e65197fecd871c288b8e400366789317a6c1c18559d"
+    },
+    {
+      "name": "v6-official.zip.part001",
+      "bytes": 196608,
+      "sha256": "12ab0eb71698850b5004b305a5c8a1f4f32c415ad1d3e7cf29cb9bc6e404628f"
+    },
+    {
+      "name": "v6-official.zip.part002",
+      "bytes": 196608,
+      "sha256": "0a3c089ce0788e085ee837d43c564128d60c9d6362b5e596f6161c66c6768d25"
+    },
+    {
+      "name": "v6-official.zip.part003",
+      "bytes": 196608,
+      "sha256": "1a0a18476b504dcc659f1249813eedbcf67a3ae2b751d384605acf5f2dc8c1e8"
+    },
+    {
+      "name": "v6-official.zip.part004",
+      "bytes": 196608,
+      "sha256": "35ddd438495e926fc5d05a0b5222228966c562f5af0a6f04378cbe4ab66faa9a"
+    },
+    {
+      "name": "v6-official.zip.part005",
+      "bytes": 196608,
+      "sha256": "b820b0b0061a89061585d26fdff327444a592a075041803c13ffb090df04d91e"
+    },
+    {
+      "name": "v6-official.zip.part006",
+      "bytes": 196608,
+      "sha256": "ba46c44c71101d3344494db7b2f16199b55608d957c6e121a34ad2b3ff74101d"
+    },
+    {
+      "name": "v6-official.zip.part007",
+      "bytes": 151807,
+      "sha256": "507f0a40a50147ca2ffd975dee2e58b748c4396c3cdcdc8f4dbc35e3dfd01985"
+    }
+  ],
+  "members": [
+    {
+      "path": "results/v6_author/Actor-GPR-GNN.json.gz",
+      "bytes": 92380,
+      "sha256": "64ffcba2773e42fb26dd6ae2ac86f2a4fdc0a1bf50ab9c32a17aedb3b75c6fd5"
+    },
+    {
+      "path": "results/v6_author/Actor-SGFormer.json.gz",
+      "bytes": 90390,
+      "sha256": "21c37de2f80f8a3ca252f87ee6ee53ce8e34f1cb8f5bc64f59bc5994f46a144a"
+    },
+    {
+      "path": "results/v6_author/Chameleon-filtered-GPR-GNN.json.gz",
+      "bytes": 11180,
+      "sha256": "954bb421b222bfaaf8ee0cc4033ddc33bdd13e7d6d7aaee48fc6ca8e0f81e9ec"
+    },
+    {
+      "path": "results/v6_author/Chameleon-filtered-SGFormer.json.gz",
+      "bytes": 10690,
+      "sha256": "edd005ca5fc9141c6a780878260dd3ec2e420e2a5469a1753a60d88d198d07d9"
+    },
+    {
+      "path": "results/v6_author/Chameleon-filtered-c-IGNN.json.gz",
+      "bytes": 11507,
+      "sha256": "ce05a0b4fabdc6f8c4e74ad9cedacd9932edaa3b8d941e6782b6417c38a26f9c"
+    },
+    {
+      "path": "results/v6_author/CiteSeer-GPR-GNN.json.gz",
+      "bytes": 10127,
+      "sha256": "da53582e4921b3f46f0acdfc03f29553f387196bd381fdce756d23ae353dad01"
+    },
+    {
+      "path": "results/v6_author/CiteSeer-SGFormer.json.gz",
+      "bytes": 9517,
+      "sha256": "fcbb8d96b7a8635ddd4c9e8e20980d42e91298e1c5c3265732dbc7ef44cbe4b1"
+    },
+    {
+      "path": "results/v6_author/Cora-GPR-GNN.json.gz",
+      "bytes": 10224,
+      "sha256": "33a6e17c231888f9792c4d2cd621724268c1dabac4d7bf05b97b10c88c7f5639"
+    },
+    {
+      "path": "results/v6_author/Cora-SGFormer.json.gz",
+      "bytes": 9367,
+      "sha256": "9a6b5b22ff72ae92c0340a3f6221fe52ef10ac8d15705953bedb5accc88f7777"
+    },
+    {
+      "path": "results/v6_author/Texas-GPR-GNN.json.gz",
+      "bytes": 3887,
+      "sha256": "66bcbe2e5806315da36fdc25545d1ba05ebf538c9b20b7b1c691302b2477d525"
+    },
+    {
+      "path": "results/v6_author/Texas-SGFormer.json.gz",
+      "bytes": 3734,
+      "sha256": "dd527b4900750c6820eec0c5345409c3d339b5dac1f1f70871f1a7c6bedb617e"
+    },
+    {
+      "path": "results/v6_author/Texas-c-IGNN.json.gz",
+      "bytes": 3726,
+      "sha256": "a1035471cd3b5a42e247d2958515c82c02cc0557e0c2a518d5c97ab6abaa6571"
+    },
+    {
+      "path": "results/v6_official/Actor-LR.json.gz",
+      "bytes": 195718,
+      "sha256": "e78f9a9af6424c2a7958069274f5573bd8d5f65d87cd79017292ed63790c5b9b"
+    },
+    {
+      "path": "results/v6_official/Actor-MLP.json.gz",
+      "bytes": 101459,
+      "sha256": "2c821912403ba40b4a96cedbdb287479f06ac17a1a4fa0ead71b04626658c602"
+    },
+    {
+      "path": "results/v6_official/Chameleon-filtered-LR.json.gz",
+      "bytes": 29861,
+      "sha256": "2c6ba094db3a210a0cdee5e39e7c9676c7bff1cb9169b0a9986e81f5675238a7"
+    },
+    {
+      "path": "results/v6_official/Chameleon-filtered-MLP.json.gz",
+      "bytes": 13954,
+      "sha256": "b0173ef6303d5c972eac16dedf2a9fe98bb06475449b19afde0c835242fa799f"
+    },
+    {
+      "path": "results/v6_official/CiteSeer-LR.json.gz",
+      "bytes": 25775,
+      "sha256": "962795d5cab7a5df2faec439f185feb4bff7b8323c5a7d2899a68db5e85d4685"
+    },
+    {
+      "path": "results/v6_official/CiteSeer-MLP.json.gz",
+      "bytes": 11280,
+      "sha256": "f000923a2219215513d088e0884616aa8e3a53e3f79ecd3238f2a94ecd0e8a09"
+    },
+    {
+      "path": "results/v6_official/Cora-LR.json.gz",
+      "bytes": 27153,
+      "sha256": "171d7fcd686a02334f4b3e1f1471b53e2d2478a85f78e0a3064302deb324b757"
+    },
+    {
+      "path": "results/v6_official/Cora-MLP.json.gz",
+      "bytes": 11566,
+      "sha256": "ce01f36a2ed91a8c5c70f85ec7590163ed34763c15098ff61469da10db727cd9"
+    },
+    {
+      "path": "results/v6_official/Minesweeper-LR.json.gz",
+      "bytes": 86034,
+      "sha256": "d05e5d59c0ca26cfa12b012034f0eb40263344bccb199ae33a8f5dad43e56540"
+    },
+    {
+      "path": "results/v6_official/PubMed-LR.json.gz",
+      "bytes": 18876,
+      "sha256": "d790ad7e596e79abfcde99b1b4c1112907c9047af611d626b437b6b2ab6041c7"
+    },
+    {
+      "path": "results/v6_official/Roman-empire-LR.json.gz",
+      "bytes": 721074,
+      "sha256": "3d2b905db778a478930662f645e4eb1b2ef19611d68cf8ed7eaebeb8abb4d426"
+    },
+    {
+      "path": "results/v6_official/Texas-LR.json.gz",
+      "bytes": 9167,
+      "sha256": "b59a0473dcac078b2d4f84b4838bd448516b8249ca877a2f99ebc8294900be6a"
+    },
+    {
+      "path": "results/v6_official/Texas-MLP.json.gz",
+      "bytes": 5433,
+      "sha256": "ec76517137acd762670374db15861df5bbd5bb3768cafdf2ce9f5e4c6375bfee"
+    }
+  ]
+}

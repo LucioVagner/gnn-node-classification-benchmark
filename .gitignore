@@ -28,3 +28,12 @@ results/v5_upstream/
 archive/v5-core.zip
 archive/v5-neural.zip
 *.lock
+
+data-extra-v6/
+cache-v6-ignn/
+results/v6_theory/
+results/v6_official/
+results/v6_author/
+results/v6_roman_parts/
+archive/v6-theory.zip
+archive/v6-official.zip

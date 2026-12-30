@@ -1,0 +1,8 @@
+/workspace/scratch/b7c0538b7d34/gnn-node-classification-benchmark/.venv/lib/python3.12/site-packages/scipy/sparse/_index.py:145: SparseEfficiencyWarning: Changing the sparsity structure of a csr_matrix is expensive. lil_matrix is more efficient.
+  self._set_arrayXarray(i, j, x)
+mechanism-00-00
+/workspace/scratch/b7c0538b7d34/gnn-node-classification-benchmark/.venv/lib/python3.12/site-packages/scipy/sparse/_index.py:145: SparseEfficiencyWarning: Changing the sparsity structure of a csr_matrix is expensive. lil_matrix is more efficient.
+  self._set_arrayXarray(i, j, x)
+mechanism-04-04
+fixture verified mechanism-00-00.json.gz
+fixture verified mechanism-04-04.json.gz

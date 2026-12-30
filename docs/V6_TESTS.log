@@ -1,0 +1,47 @@
+test_candidates_unique (test_core.ModelTests.test_candidates_unique) ... ok
+test_classifier_training_and_metrics (test_core.ModelTests.test_classifier_training_and_metrics) ... ok
+test_random_walk_reproducible_and_valid (test_core.ModelTests.test_random_walk_reproducible_and_valid) ... /workspace/scratch/b7c0538b7d34/gnn-node-classification-benchmark/.venv/lib/python3.12/site-packages/scipy/sparse/_index.py:145: SparseEfficiencyWarning: Changing the sparsity structure of a csr_matrix is expensive. lil_matrix is more efficient.
+  self._set_arrayXarray(i, j, x)
+ok
+test_smoothing_connected_pair (test_core.ModelTests.test_smoothing_connected_pair) ... ok
+test_smoothing_identity_with_no_edges (test_core.ModelTests.test_smoothing_identity_with_no_edges) ... ok
+test_holm (test_core.ReportTests.test_holm) ... ok
+test_seed_replication_not_counted_as_split_replication (test_core.ReportTests.test_seed_replication_not_counted_as_split_replication) ... ok
+test_overlaps_rejected (test_core.SplitTests.test_overlaps_rejected) ... ok
+test_repeated_and_nested (test_core.SplitTests.test_repeated_and_nested) ... ok
+test_gpr_polynomial_equals_dense (test_modern.ModernArchitectureTests.test_gpr_polynomial_equals_dense) ... /workspace/scratch/b7c0538b7d34/gnn_v6/tests/test_modern.py:19: UserWarning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (Triggered internally at ../aten/src/ATen/SparseCsrTensorImpl.cpp:53.)
+  torch.testing.assert_close(polynomial(x,p.to_sparse_csr(),coeff),
+ok
+test_sgformer_linear_equals_dense (test_modern.ModernArchitectureTests.test_sgformer_linear_equals_dense) ... ok
+test_shapes_and_gradients (test_modern.ModernArchitectureTests.test_shapes_and_gradients) ... ok
+test_degree_preserving_rewire (test_study.StudyTests.test_degree_preserving_rewire) ... /workspace/scratch/b7c0538b7d34/gnn-node-classification-benchmark/.venv/lib/python3.12/site-packages/scipy/sparse/_index.py:145: SparseEfficiencyWarning: Changing the sparsity structure of a csr_matrix is expensive. lil_matrix is more efficient.
+  self._set_arrayXarray(i, j, x)
+ok
+test_gcn_matches_reference (test_study.StudyTests.test_gcn_matches_reference) ... ok
+test_graphsage_matches_reference (test_study.StudyTests.test_graphsage_matches_reference) ... ok
+test_label_eligibility_and_nested_masks (test_study.StudyTests.test_label_eligibility_and_nested_masks) ... ok
+test_walk_embedding_isolate_and_repeatability (test_study.StudyTests.test_walk_embedding_isolate_and_repeatability) ... ok
+test_nested_and_disjoint (test_v4.V4Tests.test_nested_and_disjoint) ... /workspace/scratch/b7c0538b7d34/gnn-node-classification-benchmark/.venv/lib/python3.12/site-packages/scipy/sparse/_index.py:145: SparseEfficiencyWarning: Changing the sparsity structure of a csr_matrix is expensive. lil_matrix is more efficient.
+  self._set_arrayXarray(i, j, x)
+ok
+test_rewire_degree_deterministic (test_v4.V4Tests.test_rewire_degree_deterministic) ... ok
+test_selection_uses_only_validation (test_v4.V4Tests.test_selection_uses_only_validation) ... ok
+test_synthetic_seed_reproducibility (test_v4.V4Tests.test_synthetic_seed_reproducibility) ... ok
+test_decomposition (test_v5.V5Tests.test_decomposition) ... ok
+test_heterogeneous_fixture (test_v5.V5Tests.test_heterogeneous_fixture) ... ok
+test_label_nsv_uses_only_supplied_labels (test_v5.V5Tests.test_label_nsv_uses_only_supplied_labels) ... ok
+test_luan_measures_match_dense_pair_calculations (test_v5.V5Tests.test_luan_measures_match_dense_pair_calculations) ... ok
+test_macro_f1_checkpoint (test_v5.V5Tests.test_macro_f1_checkpoint) ... ok
+test_uniform_null_simple_deterministic_count (test_v5.V5Tests.test_uniform_null_simple_deterministic_count) ... /workspace/scratch/b7c0538b7d34/gnn-node-classification-benchmark/.venv/lib/python3.12/site-packages/scipy/sparse/_index.py:145: SparseEfficiencyWarning: Changing the sparsity structure of a csr_matrix is expensive. lil_matrix is more efficient.
+  self._set_arrayXarray(i, j, x)
+ok
+test_binary_margin (test_v6.MechanismTest.test_binary_margin) ... ok
+test_multiclass_monte_carlo (test_v6.MechanismTest.test_multiclass_monte_carlo) ... ok
+test_raw_binary (test_v6.MechanismTest.test_raw_binary) ... ok
+test_regular_construction (test_v6.MechanismTest.test_regular_construction) ... ok
+test_scale_invariance (test_v6.MechanismTest.test_scale_invariance) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 1.396s
+
+OK

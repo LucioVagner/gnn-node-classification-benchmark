@@ -1,0 +1,112 @@
+[
+  {
+    "repo": "graphdml-uiuc-jlu/geom-gcn",
+    "revision": "1124af17444d7fd09686504ec46caa3f39f4f632",
+    "path": "new_data/film/out1_graph_edges.txt",
+    "filename": "film_edges.txt",
+    "url": "https://raw.githubusercontent.com/graphdml-uiuc-jlu/geom-gcn/1124af17444d7fd09686504ec46caa3f39f4f632/new_data/film/out1_graph_edges.txt",
+    "bytes": 323820,
+    "git_blob": "e92133d8897d729073080850c2136729936d6c18",
+    "sha256": "997cdce67ea9c29257d3ffe796328391931901cf823830affa453178b60e2c3e"
+  },
+  {
+    "repo": "graphdml-uiuc-jlu/geom-gcn",
+    "revision": "1124af17444d7fd09686504ec46caa3f39f4f632",
+    "path": "new_data/film/out1_node_feature_label.txt",
+    "filename": "film_nodes.txt",
+    "url": "https://raw.githubusercontent.com/graphdml-uiuc-jlu/geom-gcn/1124af17444d7fd09686504ec46caa3f39f4f632/new_data/film/out1_node_feature_label.txt",
+    "bytes": 207718,
+    "git_blob": "35e53e3159154985ea335e133cd44475868f2f5c",
+    "sha256": "1d5cdd094f8b91e770f6decfca85b35cf42f75d1efb51055fd6af16e11820ff8"
+  },
+  {
+    "repo": "graphdml-uiuc-jlu/geom-gcn",
+    "revision": "1124af17444d7fd09686504ec46caa3f39f4f632",
+    "path": "new_data/texas/out1_graph_edges.txt",
+    "filename": "texas_edges.txt",
+    "url": "https://raw.githubusercontent.com/graphdml-uiuc-jlu/geom-gcn/1124af17444d7fd09686504ec46caa3f39f4f632/new_data/texas/out1_graph_edges.txt",
+    "bytes": 2172,
+    "git_blob": "f47b4a0405222a66eaf8876444d1d2c45203fd7a",
+    "sha256": "0fe85183243a78cbee9b85a684f8240963d04d1020d10e9cd2b8cfb25e33b476"
+  },
+  {
+    "repo": "graphdml-uiuc-jlu/geom-gcn",
+    "revision": "1124af17444d7fd09686504ec46caa3f39f4f632",
+    "path": "new_data/texas/out1_node_feature_label.txt",
+    "filename": "texas_nodes.txt",
+    "url": "https://raw.githubusercontent.com/graphdml-uiuc-jlu/geom-gcn/1124af17444d7fd09686504ec46caa3f39f4f632/new_data/texas/out1_node_feature_label.txt",
+    "bytes": 624308,
+    "git_blob": "b24f9e51ebfc1e3a975fd8be5310684af08fea7d",
+    "sha256": "cf5a3ca346cdd1210b8342e22517fcbbdae658065b7a3145f59350e50e6236a3"
+  },
+  {
+    "repo": "yandex-research/heterophilous-graphs",
+    "revision": "a431395582e929d88271309716bea4fe24ce6318",
+    "path": "data/chameleon_filtered.npz",
+    "filename": "chameleon_filtered.npz",
+    "url": "https://raw.githubusercontent.com/yandex-research/heterophilous-graphs/a431395582e929d88271309716bea4fe24ce6318/data/chameleon_filtered.npz",
+    "bytes": 58924,
+    "git_blob": "90a5725f5f5b4f4a9a02ded8595f86e2969b82ee",
+    "sha256": "bf46f07e1fb5249280447e5fe3100f3e82fc4b93ad1e13ffcfdec924b6ac0bb5"
+  },
+  {
+    "repo": "graphdml-uiuc-jlu/geom-gcn",
+    "revision": "1124af17444d7fd09686504ec46caa3f39f4f632",
+    "path": "splits/film_split_0.6_0.2_0.npz",
+    "filename": "film_split0.npz",
+    "url": "https://raw.githubusercontent.com/graphdml-uiuc-jlu/geom-gcn/1124af17444d7fd09686504ec46caa3f39f4f632/splits/film_split_0.6_0.2_0.npz",
+    "bytes": 4214,
+    "git_blob": "e33c41a0991c23a8111bb633676e91e4967862a4",
+    "sha256": "4505a41d4e90abd94d1ec22571ce528b09ad7cf20d87f764aebd4177590767f5"
+  },
+  {
+    "repo": "graphdml-uiuc-jlu/geom-gcn",
+    "revision": "1124af17444d7fd09686504ec46caa3f39f4f632",
+    "path": "splits/film_split_0.6_0.2_1.npz",
+    "filename": "film_split1.npz",
+    "url": "https://raw.githubusercontent.com/graphdml-uiuc-jlu/geom-gcn/1124af17444d7fd09686504ec46caa3f39f4f632/splits/film_split_0.6_0.2_1.npz",
+    "bytes": 4231,
+    "git_blob": "31b745751814c2c15ca02567799fc1ae9e5216e1",
+    "sha256": "1871b0d24e3977c41e378fd24acc8025b63f86b77739be77a5b558d1287f207d"
+  },
+  {
+    "repo": "graphdml-uiuc-jlu/geom-gcn",
+    "revision": "1124af17444d7fd09686504ec46caa3f39f4f632",
+    "path": "splits/film_split_0.6_0.2_2.npz",
+    "filename": "film_split2.npz",
+    "url": "https://raw.githubusercontent.com/graphdml-uiuc-jlu/geom-gcn/1124af17444d7fd09686504ec46caa3f39f4f632/splits/film_split_0.6_0.2_2.npz",
+    "bytes": 4224,
+    "git_blob": "2d2085d8bd2057683e944cf0a245cbc91077844e",
+    "sha256": "d26680e911ef3ecc9fc2a26d90c9d35028c63aadd7a5aea774649d1496c282cb"
+  },
+  {
+    "repo": "graphdml-uiuc-jlu/geom-gcn",
+    "revision": "1124af17444d7fd09686504ec46caa3f39f4f632",
+    "path": "splits/texas_split_0.6_0.2_0.npz",
+    "filename": "texas_split0.npz",
+    "url": "https://raw.githubusercontent.com/graphdml-uiuc-jlu/geom-gcn/1124af17444d7fd09686504ec46caa3f39f4f632/splits/texas_split_0.6_0.2_0.npz",
+    "bytes": 698,
+    "git_blob": "e6a723f1fcf27681c88c12a2c905ff6d2e47cf92",
+    "sha256": "7ba77bf7a8856fcc0ab15623a611b8cdce994e820f577da914123fb4f45272b0"
+  },
+  {
+    "repo": "graphdml-uiuc-jlu/geom-gcn",
+    "revision": "1124af17444d7fd09686504ec46caa3f39f4f632",
+    "path": "splits/texas_split_0.6_0.2_1.npz",
+    "filename": "texas_split1.npz",
+    "url": "https://raw.githubusercontent.com/graphdml-uiuc-jlu/geom-gcn/1124af17444d7fd09686504ec46caa3f39f4f632/splits/texas_split_0.6_0.2_1.npz",
+    "bytes": 701,
+    "git_blob": "c0fb2a0fe2aee8994a5931c813e2f7a6abe3de7e",
+    "sha256": "21cc244a96e3c51ad7993afb4dd227f90e467d82b964bb42d7d9fc500a6ef87f"
+  },
+  {
+    "repo": "graphdml-uiuc-jlu/geom-gcn",
+    "revision": "1124af17444d7fd09686504ec46caa3f39f4f632",
+    "path": "splits/texas_split_0.6_0.2_2.npz",
+    "filename": "texas_split2.npz",
+    "url": "https://raw.githubusercontent.com/graphdml-uiuc-jlu/geom-gcn/1124af17444d7fd09686504ec46caa3f39f4f632/splits/texas_split_0.6_0.2_2.npz",
+    "bytes": 756,
+    "git_blob": "8d3763e7db4ec5efbcdd0438b8bac80756bd27d9",
+    "sha256": "b9e96a699ccf3a4c31ffbd03e52b25570889833425d20fa44e06c37b327cf61e"
+  }
+]
