@@ -1,0 +1,485 @@
+{
+  "archive_sha256": "f23fc43ef3b64f6bc98afa9fec002faa09d98212afe9ef4ba372cc8ab154e1e9",
+  "main_count": 85,
+  "replay_count": 2,
+  "complete": true,
+  "parts": [
+    {
+      "name": "v7-neural.zip.part000",
+      "bytes": 196608,
+      "sha256": "e219d314ec0d8dbf94439015052a6bdb086c2ecb9586f20d25ac17820165eb87"
+    },
+    {
+      "name": "v7-neural.zip.part001",
+      "bytes": 196608,
+      "sha256": "7dcde32a7b28b8faeeaa162b2d213e6ae0e585a714b5cd96ffb8d504a0519e15"
+    },
+    {
+      "name": "v7-neural.zip.part002",
+      "bytes": 196608,
+      "sha256": "dc3dca757847d94ae0383e8f5421e9af53814300580ea6bd3b5e4d61e58ead51"
+    },
+    {
+      "name": "v7-neural.zip.part003",
+      "bytes": 196608,
+      "sha256": "d6af9cc6b23e14970c639885317786fff9ad5c175a571579db9d111070d9d107"
+    },
+    {
+      "name": "v7-neural.zip.part004",
+      "bytes": 196608,
+      "sha256": "c3bbf9fdf473852f8c60de264df5ade4546787bae05ad9dde13c275f5dfefe06"
+    },
+    {
+      "name": "v7-neural.zip.part005",
+      "bytes": 196608,
+      "sha256": "1789c56a89cea6720a6e252d218ff08c52afc0a486d91aaa9c3ca03419830a2e"
+    },
+    {
+      "name": "v7-neural.zip.part006",
+      "bytes": 196608,
+      "sha256": "0690a2553f2e425971bf9d455f44770ab10f5caa473174dc54d15fbecfa2dbd4"
+    },
+    {
+      "name": "v7-neural.zip.part007",
+      "bytes": 146219,
+      "sha256": "85b8df4ed5c49396ff898354619cf5ce9f5e42c752f3f1f382053940eb98d7bb"
+    }
+  ],
+  "members": [
+    {
+      "path": "results/v7_neural/Actor-GPR-GNN-42.json.gz",
+      "bytes": 41770,
+      "sha256": "71e67873355a3d6f3773124a4f0a14c5acfbd94a9fb8f0e003c1f7726ce25fa5"
+    },
+    {
+      "path": "results/v7_neural/Actor-GPR-GNN-43.json.gz",
+      "bytes": 37837,
+      "sha256": "ca9f99a5b52003365f6260fd846565e973ec0bfd39366210e32ec52227b76d23"
+    },
+    {
+      "path": "results/v7_neural/Actor-GPR-GNN-44.json.gz",
+      "bytes": 44132,
+      "sha256": "cf4d60d99ab394159260db29ba2f6bd309058ca7b3dd6dafd45a21da58ed3aee"
+    },
+    {
+      "path": "results/v7_neural/Actor-GPR-GNN-45.json.gz",
+      "bytes": 43716,
+      "sha256": "715b5628243ab00a81917cebe728a08c24779a48e47f6aed8a34061bf51c6717"
+    },
+    {
+      "path": "results/v7_neural/Actor-GPR-GNN-46.json.gz",
+      "bytes": 43981,
+      "sha256": "168a046fef4ba6a108f87e30740dba742de3edcb14a076bef1d683ad90568b1a"
+    },
+    {
+      "path": "results/v7_neural/Actor-MLP-42.json.gz",
+      "bytes": 67294,
+      "sha256": "877fbd9626e4ee04aa06e2fe1a4c98f4e96682b3fe3374b275dee98b67ef4155"
+    },
+    {
+      "path": "results/v7_neural/Actor-MLP-43.json.gz",
+      "bytes": 66772,
+      "sha256": "e583e4f3399d7e976659a6c812852e211a834f1531bef21779f07737befe6f4d"
+    },
+    {
+      "path": "results/v7_neural/Actor-MLP-44.json.gz",
+      "bytes": 66717,
+      "sha256": "48e87ac15680267d40906445bfeb0f35a261562a9803fbcff3b4e15df01053a4"
+    },
+    {
+      "path": "results/v7_neural/Actor-MLP-45.json.gz",
+      "bytes": 66048,
+      "sha256": "dac526bfb4d5712fc618055bbeff844f8713c7086b92c632f3aa560386fac07c"
+    },
+    {
+      "path": "results/v7_neural/Actor-MLP-46.json.gz",
+      "bytes": 66262,
+      "sha256": "8902e94ae9c5e3efd454f9562af315c1f690ef1f4455f209849a7a64959fd705"
+    },
+    {
+      "path": "results/v7_neural/Actor-SGFormer-42.json.gz",
+      "bytes": 47703,
+      "sha256": "8511fcd4abd543fe66d40fc1f4a11b011ddc8074ae5e710432416abc9fff24af"
+    },
+    {
+      "path": "results/v7_neural/Actor-SGFormer-43.json.gz",
+      "bytes": 49973,
+      "sha256": "78037ca4c98f577543f0816ae8b5ecc060e01baa52a10dbf161feaa460845e3a"
+    },
+    {
+      "path": "results/v7_neural/Actor-SGFormer-44.json.gz",
+      "bytes": 47846,
+      "sha256": "1daabfc5b22dc5f9fcf7cc0cb541c0d981b86b2541d50d6c07a25fe71c209998"
+    },
+    {
+      "path": "results/v7_neural/Actor-SGFormer-45.json.gz",
+      "bytes": 48232,
+      "sha256": "3729311f8ca092e85897dfed52c54a8b68b2f13d4bffe6b9edab38f59590a102"
+    },
+    {
+      "path": "results/v7_neural/Actor-SGFormer-46.json.gz",
+      "bytes": 48227,
+      "sha256": "b216931a320af2f9d964efe987acbd117994839318ec9989422c9c3f927b2dd6"
+    },
+    {
+      "path": "results/v7_neural/Chameleon-filtered-GPR-GNN-42.json.gz",
+      "bytes": 6846,
+      "sha256": "4d4726c402a7bc34771d017c27580440211cfa8310f84448c78f520457a8b2a5"
+    },
+    {
+      "path": "results/v7_neural/Chameleon-filtered-GPR-GNN-43.json.gz",
+      "bytes": 7061,
+      "sha256": "290aef6577b97384ba5192bea5f427cba77b4b6e3a0ba7c65a0e4d04d595f13d"
+    },
+    {
+      "path": "results/v7_neural/Chameleon-filtered-GPR-GNN-44.json.gz",
+      "bytes": 7150,
+      "sha256": "74d3305164d06e710a71c4aee60df11819bf9bf0c348b12e276513251ecb0715"
+    },
+    {
+      "path": "results/v7_neural/Chameleon-filtered-GPR-GNN-45.json.gz",
+      "bytes": 7144,
+      "sha256": "6d8e518d1272bbb2082979ddb62267d5c6df7627401f2b13e3bbf251b88d84c8"
+    },
+    {
+      "path": "results/v7_neural/Chameleon-filtered-GPR-GNN-46.json.gz",
+      "bytes": 7308,
+      "sha256": "50281c74a27111457c4b20bb4981fbc8a3ba5a2a6c5d82412cfa19032967973f"
+    },
+    {
+      "path": "results/v7_neural/Chameleon-filtered-MLP-42.json.gz",
+      "bytes": 10349,
+      "sha256": "82d3ce89ecb242c3a41e0f123cc0e7e931e0167a45cf93f2496d713fbf5749e7"
+    },
+    {
+      "path": "results/v7_neural/Chameleon-filtered-MLP-43.json.gz",
+      "bytes": 10330,
+      "sha256": "8ef70996c56e527a929e9d2952327bbad8ac6e9305295ecb3848f5926b06d86d"
+    },
+    {
+      "path": "results/v7_neural/Chameleon-filtered-MLP-44.json.gz",
+      "bytes": 10475,
+      "sha256": "62acad7c1dd6bcd70624b23fb4cc18bdea2b5cc60383abafac0c0cad46636428"
+    },
+    {
+      "path": "results/v7_neural/Chameleon-filtered-MLP-45.json.gz",
+      "bytes": 10344,
+      "sha256": "177afcfa8e41669c80e60f7112cce135f88474e894fdb02a0ab91cd4b9d93793"
+    },
+    {
+      "path": "results/v7_neural/Chameleon-filtered-MLP-46.json.gz",
+      "bytes": 10362,
+      "sha256": "f4c3137f095cf65cdd75b31e27031fc296829d24ff726f0a8fcb2f6c426a533b"
+    },
+    {
+      "path": "results/v7_neural/Chameleon-filtered-SGFormer-42.json.gz",
+      "bytes": 6844,
+      "sha256": "3cdf91365ea4c34cf1e6dba1d702bc5c5d3cba72c69a4af814d3dc82d3018624"
+    },
+    {
+      "path": "results/v7_neural/Chameleon-filtered-SGFormer-43.json.gz",
+      "bytes": 6993,
+      "sha256": "c48132b7b4b589f7772b1541031b22171f9d5b261428c0a102cda9ad743ab2b2"
+    },
+    {
+      "path": "results/v7_neural/Chameleon-filtered-SGFormer-44.json.gz",
+      "bytes": 6789,
+      "sha256": "d4ee55c2eaf868da88564dfe830848ac780f253478fc93240eb52ab981b59879"
+    },
+    {
+      "path": "results/v7_neural/Chameleon-filtered-SGFormer-45.json.gz",
+      "bytes": 6527,
+      "sha256": "411cdc60225199e0af3f684acca8f0a75de160ec2141a5cb4929a8600cf51c6c"
+    },
+    {
+      "path": "results/v7_neural/Chameleon-filtered-SGFormer-46.json.gz",
+      "bytes": 7031,
+      "sha256": "c29dd4f7c21dc835ec13fc339c71cde2c92ffa63f33ed8a040e648e22f878c3e"
+    },
+    {
+      "path": "results/v7_neural/Chameleon-filtered-c-IGNN-42.json.gz",
+      "bytes": 7519,
+      "sha256": "009d8446cbe9fa6c55c1a2ecd7ff220355f7228b6e8ada5970879f52e300e862"
+    },
+    {
+      "path": "results/v7_neural/Chameleon-filtered-c-IGNN-43.json.gz",
+      "bytes": 7560,
+      "sha256": "57e1f592bea1d1c5b08eeaf90c35271407382914a33b83d72fc79100bcc0ac0f"
+    },
+    {
+      "path": "results/v7_neural/Chameleon-filtered-c-IGNN-44.json.gz",
+      "bytes": 7421,
+      "sha256": "1243a6711f06208e02ad2dec3390a31d97140af6e50f75fc1e5a2be5dfaebe6b"
+    },
+    {
+      "path": "results/v7_neural/Chameleon-filtered-c-IGNN-45.json.gz",
+      "bytes": 7483,
+      "sha256": "0d9a3fdc6ee85a04e89268f5d03bba5618f27385a3d705690fe204e82a83caf3"
+    },
+    {
+      "path": "results/v7_neural/Chameleon-filtered-c-IGNN-46.json.gz",
+      "bytes": 7595,
+      "sha256": "f2a3c141ed18508d025ace8babf1fd28bc4a9c429d0f921c3f0c5728bf51e0dd"
+    },
+    {
+      "path": "results/v7_neural/CiteSeer-GPR-GNN-42.json.gz",
+      "bytes": 14940,
+      "sha256": "16a24e2871da4f2db7f395b39940cca734b491f43a56f3bf35de7ef53084f327"
+    },
+    {
+      "path": "results/v7_neural/CiteSeer-GPR-GNN-43.json.gz",
+      "bytes": 15359,
+      "sha256": "8250df0a438d27c7b5fbe9102c3a559ee4c0ee756300ef5ab36aa93aea587a9f"
+    },
+    {
+      "path": "results/v7_neural/CiteSeer-GPR-GNN-44.json.gz",
+      "bytes": 14931,
+      "sha256": "34304fb15488a910777e564e617242baff04fd41debf0470fc9ded85d56ee81d"
+    },
+    {
+      "path": "results/v7_neural/CiteSeer-GPR-GNN-45.json.gz",
+      "bytes": 14684,
+      "sha256": "2c3b0b86652629fd0609075e56393387483fc0d3b661193bd9f53ce3e3decdc7"
+    },
+    {
+      "path": "results/v7_neural/CiteSeer-GPR-GNN-46.json.gz",
+      "bytes": 14760,
+      "sha256": "f9852bc314cb844e18f230347cf295bca4ea1617e4509802077d6ce67d8d0ede"
+    },
+    {
+      "path": "results/v7_neural/CiteSeer-MLP-42.json.gz",
+      "bytes": 18744,
+      "sha256": "649ee69cb86c906ba4ecff111d71d6b4844166eee62c2224f09422cab85a7c27"
+    },
+    {
+      "path": "results/v7_neural/CiteSeer-MLP-43.json.gz",
+      "bytes": 19007,
+      "sha256": "792502b02c5f67380c63cc1ba8a809fb67dfb3617fe48cafffad638a133a00f3"
+    },
+    {
+      "path": "results/v7_neural/CiteSeer-MLP-44.json.gz",
+      "bytes": 18894,
+      "sha256": "a5c051891d434b55e9a0505910a48ebfa283a5144aad0d3db86afddf60b44b1f"
+    },
+    {
+      "path": "results/v7_neural/CiteSeer-MLP-45.json.gz",
+      "bytes": 19366,
+      "sha256": "7867d41c50e24bd7c19e51d0c427dc64a93216354d0ffde8989096fbb25292a7"
+    },
+    {
+      "path": "results/v7_neural/CiteSeer-MLP-46.json.gz",
+      "bytes": 20628,
+      "sha256": "a545a829d564cee046c861822b12745535caba4b01a3d215178072df9fea4b68"
+    },
+    {
+      "path": "results/v7_neural/CiteSeer-SGFormer-42.json.gz",
+      "bytes": 14692,
+      "sha256": "0a83e8d9887e229cf44180834aaf86fcf75e33e93d103f956caaa72b85839c51"
+    },
+    {
+      "path": "results/v7_neural/CiteSeer-SGFormer-43.json.gz",
+      "bytes": 15378,
+      "sha256": "99e985c9054808b7b50bd0ce2c62bf7084928ca6e7050301fd2629c3f59871ab"
+    },
+    {
+      "path": "results/v7_neural/CiteSeer-SGFormer-44.json.gz",
+      "bytes": 15293,
+      "sha256": "d9ebddbe2ca3875233cfb5fd89f7f524ccab9d039c9bc345c6770d0e992339a0"
+    },
+    {
+      "path": "results/v7_neural/CiteSeer-SGFormer-45.json.gz",
+      "bytes": 15714,
+      "sha256": "3e394356a4f751568a155d11ec881a0daddbe29af53bcb6d58db7ce1b8e738b1"
+    },
+    {
+      "path": "results/v7_neural/CiteSeer-SGFormer-46.json.gz",
+      "bytes": 15824,
+      "sha256": "68b04b6dccb1907744055e888f9f2e44be687b158d599a7fb7f26f3ed0a156dd"
+    },
+    {
+      "path": "results/v7_neural/Cora-GPR-GNN-42.json.gz",
+      "bytes": 15117,
+      "sha256": "9896970706d8af4a571d314ebc883e0d6ca53f2002ef113d53d3d254794e5066"
+    },
+    {
+      "path": "results/v7_neural/Cora-GPR-GNN-43.json.gz",
+      "bytes": 14898,
+      "sha256": "de1b743eaf5d93b1d039fb804840d6207fca2329a6538c9a9561fe6ffa179156"
+    },
+    {
+      "path": "results/v7_neural/Cora-GPR-GNN-44.json.gz",
+      "bytes": 15417,
+      "sha256": "4a370fafa1e5d031d4d7be9285ecfd93073134d032a5ee28d66568adcb9e942d"
+    },
+    {
+      "path": "results/v7_neural/Cora-GPR-GNN-45.json.gz",
+      "bytes": 14817,
+      "sha256": "66840c0d40842372606fdfeb6f3b399d70da079f48261489c5b3d238d2e399a4"
+    },
+    {
+      "path": "results/v7_neural/Cora-GPR-GNN-46.json.gz",
+      "bytes": 15579,
+      "sha256": "40d03b5a3e0e356e37be82f90dace0102f4a584564adb9fcb251f4727a45d55b"
+    },
+    {
+      "path": "results/v7_neural/Cora-MLP-42.json.gz",
+      "bytes": 19281,
+      "sha256": "d63440519d758edcdc1d28ece076935850221085137616ca1bc199f073840b59"
+    },
+    {
+      "path": "results/v7_neural/Cora-MLP-43.json.gz",
+      "bytes": 19200,
+      "sha256": "7fb0ac517023ff2e4731d8949dd7f8d42c38ce14d4c315818b72042b2958c793"
+    },
+    {
+      "path": "results/v7_neural/Cora-MLP-44.json.gz",
+      "bytes": 19504,
+      "sha256": "979750109ef5e3f4c1f69da844ffa1d88c1d9c5a1e464c5cd4da465a6acf71c7"
+    },
+    {
+      "path": "results/v7_neural/Cora-MLP-45.json.gz",
+      "bytes": 20005,
+      "sha256": "21b8ff54e7427d855ddb0b5f29c8da0c0821a3fda485428ddd30445ac5022713"
+    },
+    {
+      "path": "results/v7_neural/Cora-MLP-46.json.gz",
+      "bytes": 19658,
+      "sha256": "66d7cb3d8c5e3eabd76e8827afea41598ff94077876213f421dc0d31fc94b843"
+    },
+    {
+      "path": "results/v7_neural/Cora-SGFormer-42.json.gz",
+      "bytes": 13830,
+      "sha256": "ac448920d3ddeeabd0c8c0c614fbd706911dfc6a86b1ceee61fa78a887624b82"
+    },
+    {
+      "path": "results/v7_neural/Cora-SGFormer-43.json.gz",
+      "bytes": 15115,
+      "sha256": "dc8f982dd54d272a069dcc8d6a5f7a259ba9d6b688a8c249108587be51f0eb6f"
+    },
+    {
+      "path": "results/v7_neural/Cora-SGFormer-44.json.gz",
+      "bytes": 15754,
+      "sha256": "79c517da344efa7451482cb757e5c7cd88c8c51fb25c47fa024f18e7d5435d12"
+    },
+    {
+      "path": "results/v7_neural/Cora-SGFormer-45.json.gz",
+      "bytes": 15036,
+      "sha256": "b5db98621ba3a8de4063772ea1ac6d6fdf0db0670bae5b7fa726c04339e12018"
+    },
+    {
+      "path": "results/v7_neural/Cora-SGFormer-46.json.gz",
+      "bytes": 14790,
+      "sha256": "20936b9b3d757b068b17e180e7746e3dfb58b92bf7327e468e3253d0ed364a81"
+    },
+    {
+      "path": "results/v7_neural/Texas-GPR-GNN-42.json.gz",
+      "bytes": 2661,
+      "sha256": "8bf07eaba8f896ccbadc533cb3d3b5aafb58e2fd613d64f9ffe77177102daa2d"
+    },
+    {
+      "path": "results/v7_neural/Texas-GPR-GNN-43.json.gz",
+      "bytes": 2772,
+      "sha256": "61cb7942261001986fc73efe768d0352f3e3ff5ca70d2bec768c6820ab4d3218"
+    },
+    {
+      "path": "results/v7_neural/Texas-GPR-GNN-44.json.gz",
+      "bytes": 2743,
+      "sha256": "10523f4fc4dd6cd507edc385c56c5b6016b9afc6bebdb1ce1d981a65885d0926"
+    },
+    {
+      "path": "results/v7_neural/Texas-GPR-GNN-45.json.gz",
+      "bytes": 2705,
+      "sha256": "984373cfae08d50be84404f28228f3ee418cada6bcf93adbf2cd5773aef1105a"
+    },
+    {
+      "path": "results/v7_neural/Texas-GPR-GNN-46.json.gz",
+      "bytes": 2747,
+      "sha256": "0750ea314994a0387f3c2691747c1b536bb022192b0756b15c08e951ca316264"
+    },
+    {
+      "path": "results/v7_neural/Texas-MLP-42.json.gz",
+      "bytes": 3856,
+      "sha256": "c9165c29f8d43d560fc0e8acfc61cb341b8a72fccd1bb6ab2e6314a0b7fb3b45"
+    },
+    {
+      "path": "results/v7_neural/Texas-MLP-43.json.gz",
+      "bytes": 3850,
+      "sha256": "2d4b88776cd6540114a000d948acb12c5be111afd046eb4a70b3be233d62e5fb"
+    },
+    {
+      "path": "results/v7_neural/Texas-MLP-44.json.gz",
+      "bytes": 3709,
+      "sha256": "de792068744dfde6d77693f2e3022576356d6360321d3772a2f15a1c370df8e4"
+    },
+    {
+      "path": "results/v7_neural/Texas-MLP-45.json.gz",
+      "bytes": 3778,
+      "sha256": "d7e503dedd32bc3badba10bccecbbb77c0c5be93926bf878beece36c59df9cfc"
+    },
+    {
+      "path": "results/v7_neural/Texas-MLP-46.json.gz",
+      "bytes": 3831,
+      "sha256": "6147a9610ef37416d279e367e9a4c73634e816ebb4dfe84efec263b9adc1ef9f"
+    },
+    {
+      "path": "results/v7_neural/Texas-SGFormer-42.json.gz",
+      "bytes": 2736,
+      "sha256": "a3e471407bff900a3593c59ce0309f9a126d0a0069ec47daa6c875da2009887d"
+    },
+    {
+      "path": "results/v7_neural/Texas-SGFormer-43.json.gz",
+      "bytes": 2689,
+      "sha256": "1ef8ba8a1ce7d632bcfdddb85c884f27e2483e42b29d1a1be554ad316629cfaf"
+    },
+    {
+      "path": "results/v7_neural/Texas-SGFormer-44.json.gz",
+      "bytes": 2705,
+      "sha256": "f945c8b1ad14030cba6d08ca0f2ff531b6257b7bcd63621d6235db56ab9d31c7"
+    },
+    {
+      "path": "results/v7_neural/Texas-SGFormer-45.json.gz",
+      "bytes": 2791,
+      "sha256": "eb1f2514e998618dc9816bab99f7367da3651bcbfead82d75512d0ddbd0b2bb1"
+    },
+    {
+      "path": "results/v7_neural/Texas-SGFormer-46.json.gz",
+      "bytes": 2791,
+      "sha256": "eeb65db59951e271a65e2a51f187f952669150abfce501ee8d22a60ccc4960a5"
+    },
+    {
+      "path": "results/v7_neural/Texas-c-IGNN-42.json.gz",
+      "bytes": 2674,
+      "sha256": "9a98ee8a1ab7e29927dfa2dd239c423e55809d80c63537d2009702bd14578e45"
+    },
+    {
+      "path": "results/v7_neural/Texas-c-IGNN-43.json.gz",
+      "bytes": 2701,
+      "sha256": "263ae17decb1672560eedbc899f5db71a7e39dd512aab67f0d287b4d0690d84e"
+    },
+    {
+      "path": "results/v7_neural/Texas-c-IGNN-44.json.gz",
+      "bytes": 2680,
+      "sha256": "a729053aa4aa1dc40d88e24ec7acb9b0abe675efcfbbfcad12e55f2bc92c753f"
+    },
+    {
+      "path": "results/v7_neural/Texas-c-IGNN-45.json.gz",
+      "bytes": 2628,
+      "sha256": "8903f94d35aff2c913d3a4855a3b8d23b3beecbe43e303ba1c9b7dd68db3d409"
+    },
+    {
+      "path": "results/v7_neural/Texas-c-IGNN-46.json.gz",
+      "bytes": 2683,
+      "sha256": "0abf0a5c6c1b09a2b87ed3c55aa4c2320e3f50e9a60593596733899c295667e5"
+    },
+    {
+      "path": "results/v7_replay/Texas-MLP-43.json.gz",
+      "bytes": 3847,
+      "sha256": "d86ddea5dd6569fb0fe1faa3374bc5a1410335c0daeca73f71ce95a3aa754534"
+    },
+    {
+      "path": "results/v7_replay/Texas-c-IGNN-43.json.gz",
+      "bytes": 2700,
+      "sha256": "a1c3467e30fed0ff13214544d85fad41e00de61dd9c2cb95f3641c2fbc5a2ba7"
+    }
+  ]
+}

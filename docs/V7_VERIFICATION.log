@@ -1,0 +1,120 @@
+/workspace/scratch/b7c0538b7d34/gnn-node-classification-benchmark/.venv/lib/python3.12/site-packages/scipy/sparse/_index.py:145: SparseEfficiencyWarning: Changing the sparsity structure of a csr_matrix is expensive. lil_matrix is more efficient.
+  self._set_arrayXarray(i, j, x)
+verified Actor GPR-GNN 42
+verified Actor GPR-GNN 43
+verified Actor GPR-GNN 44
+verified Actor GPR-GNN 45
+verified Actor GPR-GNN 46
+verified Actor MLP 42
+verified Actor MLP 43
+verified Actor MLP 44
+verified Actor MLP 45
+verified Actor MLP 46
+verified Actor SGFormer 42
+verified Actor SGFormer 43
+verified Actor SGFormer 44
+verified Actor SGFormer 45
+verified Actor SGFormer 46
+/workspace/scratch/b7c0538b7d34/gnn-node-classification-benchmark/.venv/lib/python3.12/site-packages/scipy/sparse/_index.py:145: SparseEfficiencyWarning: Changing the sparsity structure of a csr_matrix is expensive. lil_matrix is more efficient.
+  self._set_arrayXarray(i, j, x)
+verified Chameleon-filtered GPR-GNN 42
+verified Chameleon-filtered GPR-GNN 43
+verified Chameleon-filtered GPR-GNN 44
+verified Chameleon-filtered GPR-GNN 45
+verified Chameleon-filtered GPR-GNN 46
+verified Chameleon-filtered MLP 42
+verified Chameleon-filtered MLP 43
+verified Chameleon-filtered MLP 44
+verified Chameleon-filtered MLP 45
+verified Chameleon-filtered MLP 46
+verified Chameleon-filtered SGFormer 42
+verified Chameleon-filtered SGFormer 43
+verified Chameleon-filtered SGFormer 44
+verified Chameleon-filtered SGFormer 45
+verified Chameleon-filtered SGFormer 46
+verified Chameleon-filtered c-IGNN 42
+verified Chameleon-filtered c-IGNN 43
+verified Chameleon-filtered c-IGNN 44
+verified Chameleon-filtered c-IGNN 45
+verified Chameleon-filtered c-IGNN 46
+/workspace/scratch/b7c0538b7d34/gnn-node-classification-benchmark/.venv/lib/python3.12/site-packages/scipy/sparse/_index.py:145: SparseEfficiencyWarning: Changing the sparsity structure of a csr_matrix is expensive. lil_matrix is more efficient.
+  self._set_arrayXarray(i, j, x)
+verified CiteSeer GPR-GNN 42
+verified CiteSeer GPR-GNN 43
+verified CiteSeer GPR-GNN 44
+verified CiteSeer GPR-GNN 45
+verified CiteSeer GPR-GNN 46
+verified CiteSeer MLP 42
+verified CiteSeer MLP 43
+verified CiteSeer MLP 44
+verified CiteSeer MLP 45
+verified CiteSeer MLP 46
+verified CiteSeer SGFormer 42
+verified CiteSeer SGFormer 43
+verified CiteSeer SGFormer 44
+verified CiteSeer SGFormer 45
+verified CiteSeer SGFormer 46
+/workspace/scratch/b7c0538b7d34/gnn-node-classification-benchmark/.venv/lib/python3.12/site-packages/scipy/sparse/_index.py:145: SparseEfficiencyWarning: Changing the sparsity structure of a csr_matrix is expensive. lil_matrix is more efficient.
+  self._set_arrayXarray(i, j, x)
+verified Cora GPR-GNN 42
+verified Cora GPR-GNN 43
+verified Cora GPR-GNN 44
+verified Cora GPR-GNN 45
+verified Cora GPR-GNN 46
+verified Cora MLP 42
+verified Cora MLP 43
+verified Cora MLP 44
+verified Cora MLP 45
+verified Cora MLP 46
+verified Cora SGFormer 42
+verified Cora SGFormer 43
+verified Cora SGFormer 44
+verified Cora SGFormer 45
+verified Cora SGFormer 46
+/workspace/scratch/b7c0538b7d34/gnn-node-classification-benchmark/.venv/lib/python3.12/site-packages/scipy/sparse/_index.py:145: SparseEfficiencyWarning: Changing the sparsity structure of a csr_matrix is expensive. lil_matrix is more efficient.
+  self._set_arrayXarray(i, j, x)
+verified Texas GPR-GNN 42
+verified Texas GPR-GNN 43
+verified Texas GPR-GNN 44
+verified Texas GPR-GNN 45
+verified Texas GPR-GNN 46
+verified Texas MLP 42
+verified Texas MLP 43
+verified Texas MLP 44
+verified Texas MLP 45
+verified Texas MLP 46
+verified Texas SGFormer 42
+verified Texas SGFormer 43
+verified Texas SGFormer 44
+verified Texas SGFormer 45
+verified Texas SGFormer 46
+verified Texas c-IGNN 42
+verified Texas c-IGNN 43
+verified Texas c-IGNN 44
+verified Texas c-IGNN 45
+verified Texas c-IGNN 46
+      grid    model  n_units  n_case_seeds      raw      obs         b  e_degree  e_uniform     b_sd  e_degree_sd  e_uniform_sd  delta_raw  delta_obs   delta_b  delta_e_degree  delta_e_uniform  b_vs_mlp  grid_rev_agreement_degree  grid_rev_agreement_uniform  rev_degree_count  rev_degree_mean  rev_degree_all  rev1_degree_count  rev1_degree_mean  rev1_degree_all  rev5_degree_count  rev5_degree_mean  rev5_degree_all  rev_uniform_count  rev_uniform_mean  rev_uniform_all  rev1_uniform_count  rev1_uniform_mean  rev1_uniform_all  rev5_uniform_count  rev5_uniform_mean  rev5_uniform_all
+  expanded  GPR-GNN        5            25 0.460058 0.477083  0.017025  0.154654   0.183771 0.034877     0.023817      0.018952   0.000979  -0.000364 -0.001343       -0.002366        -0.000420  0.074812                       1.00                        1.00                 3                0               0                  0                 0                0                  0                 0                0                  1                 0                0                   1                  0                 0                   0                  0                 0
+  expanded      MLP        5            25 0.402271 0.393407 -0.008864  0.181443   0.195399 0.019956     0.015519      0.018380   0.000924  -0.005235 -0.006159       -0.005373        -0.001447 -0.008864                       0.96                        0.92                 4                0               0                  2                 0                0                  0                 0                0                  3                 0                0                   2                  0                 0                   0                  0                 0
+  expanded SGFormer        5            25 0.446765 0.495268  0.048503  0.070471   0.075103 0.026486     0.028040      0.024024   0.004917   0.000003 -0.004913       -0.004940        -0.011582  0.092996                       0.84                        0.80                 7                2               0                  4                 1                0                  0                 0                0                  7                 2                0                   3                  1                 0                   0                  0                 0
+  expanded   c-IGNN        2            10 0.450507 0.491428  0.040922  0.052586   0.091200 0.044705     0.062031      0.044206   0.000000   0.000000  0.000000       -0.001805         0.004942  0.123705                       1.00                        1.00                 0                0               0                  0                 0                0                  0                 0                0                  0                 0                0                   0                  0                 0                   0                  0                 0
+restricted  GPR-GNN        5            25 0.459079 0.477447  0.018368  0.157020   0.184191 0.035918     0.024986      0.017685   0.000979  -0.000364 -0.001343       -0.002366        -0.000420  0.076100                       1.00                        1.00                 3                0               0                  1                 0                0                  0                 0                0                  1                 0                0                   1                  0                 0                   0                  0                 0
+restricted      MLP        5            25 0.401347 0.398642 -0.002705  0.186816   0.196845 0.029247     0.019755      0.024655   0.000924  -0.005235 -0.006159       -0.005373        -0.001447 -0.002705                       0.96                        0.92                 5                1               0                  2                 0                0                  0                 0                0                  5                 1                0                   4                  0                 0                   0                  0                 0
+restricted SGFormer        5            25 0.441848 0.495264  0.053416  0.075411   0.086685 0.023628     0.027777      0.023505   0.004917   0.000003 -0.004913       -0.004940        -0.011582  0.093917                       0.84                        0.80                 3                1               0                  2                 1                0                  0                 0                0                  6                 1                0                   5                  1                 0                   2                  1                 0
+restricted   c-IGNN        2            10 0.450507 0.491428  0.040922  0.054391   0.086258 0.044705     0.061494      0.040924   0.000000   0.000000  0.000000       -0.001805         0.004942  0.125272                       1.00                        1.00                 0                0               0                  0                 0                0                  0                 0                0                  0                 0                0                   0                  0                 0                   0                  0                 0
+{
+  "planned_case_seeds": 85,
+  "actual_case_seeds": 85,
+  "planned_fits": 2490,
+  "candidate_fits": 2490,
+  "missing": [],
+  "complete_units": 17,
+  "conditions": 535,
+  "prefix_conditions": 107,
+  "prefix_exact_test_predictions": 107,
+  "prefix_exact_val_predictions": 107,
+  "prefix_max_abs_score_delta": 0.0
+}
+v7-neural 85 2 8 1522475 f23fc43ef3b64f6bc98afa9fec002faa09d98212afe9ef4ba372cc8ab154e1e9
+restored and verified V7 85 2 complete True
+verified serialized candidate validation scores and both selected test predictions 85 2490

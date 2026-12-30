@@ -26,3 +26,12 @@ jobs:
       - run: python -m scripts.replay_v5 --tolerant-floats
       - run: python -m scripts.restore_v6
       - run: python -m scripts.replay_v6_theory
+      - run: python -m scripts.restore_v7
+      - run: python -m scripts.verify_v7_archive
+      - run: python -m scripts.replay_v7
+      - name: Re-fetch pinned V6 inputs for independent CI fixture
+        run: python -m scripts.download_v6
+      - name: Refit Texas MLP in fresh CI environment
+        run: python -m scripts.run_v7 --data data --dataset Texas --model MLP --seed 43 --out replay/v7_ci
+      - name: Report independently executed fixture against archived predictions
+        run: python -m scripts.report_v7_ci

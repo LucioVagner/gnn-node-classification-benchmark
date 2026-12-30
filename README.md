@@ -1,12 +1,64 @@
 # When Beating Randomized Edges Is Not Enough
 
-**A conditional mechanism and matched evaluation of graph propagation — V6 research review artifact (2026-12-30).**
+**A conditional mechanism and matched evaluation of graph propagation — V8 research review artifact (2026-12-30).**
 
 Target: *Knowledge and Information Systems* (KAIS). This repository is a research artifact, not a submitted or accepted publication.
 
 ## Research question
 
 Beating a randomized graph is not equivalent to beating raw node attributes. Let F0 be the raw classifier's test macro-F1, Fo the observed-filter score, and Fn the mean randomized-filter score. The paired diagnostic is B = Fo − F0, E = Fo − Fn, L = F0 − Fn, hence E = B + L. E can be positive when B is negative. The follow-up examines its frequency, practical magnitude, sensitivity to the null family, and whether null validation evidence improves model selection beyond existing graph-signal diagnostics.
+
+
+## Verified V7 extension: fixed-mask neural seed and tuning sensitivity
+
+The [V7 protocol](docs/V7_PROTOCOL.md) was frozen before the new fits ([7fc67eb](https://github.com/LucioVagner/gnn-node-classification-benchmark/commit/7fc67eb693981d9ef8c769d60902894b9899a0de)). All 85 prespecified graph/model/seed cases, 2,490 candidate fits and 535 selected-condition records (two nested winners per condition) completed the data, mask, control-hash, prediction and selection audit. The separate local re-executions of Texas MLP and c-IGNN seed 43 both matched within the documented tolerance. 107/107 restricted seed-42 predictions and 107/107 validation predictions were exactly identical to V6; maximum absolute score difference 0.000000 pp.
+
+| Learner | Units | Seed cases | B (pp) | E-degree (pp) | E-edge-count (pp) | Seed-mean reversals d/u | All-five d/u |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| MLP | 5 | 25 | -0.89 | +18.14 | +19.54 | 0/0 | 0/0 |
+| GPR-GNN | 5 | 25 | +1.70 | +15.47 | +18.38 | 0/0 | 0/0 |
+| SGFormer | 5 | 25 | +4.85 | +7.05 | +7.51 | 2/2 | 0/0 |
+| c-IGNN | 2 | 10 | +4.09 | +5.26 | +9.12 | 0/0 | 0/0 |
+
+Strict reversals in expanded-grid seed-mean contrasts: 2/17 degree and 2/17 edge-count (restricted grid: 2/17 and 2/17). In all five seeds: 0/17 and 0/17; both margins above 5 pp on every seed: 0/17 and 0/17. At individual-seed level: 14/85 and 11/85 strict reversals, none exceeding both five-point margins. No expanded-grid unit reverses across all five seeds. The seed-mean reversal units change from MLP/Actor and SGFormer/Texas (restricted) to SGFormer/Actor and SGFormer/Texas (expanded); the evidence does not establish initialization-robust reversals. Expanded selection used an added profile in 136/535 conditions; expanded and restricted reversal indicators agree in 80/85 and 78/85 seed cases. The observed author-code model underperforms same-mask, same-seed raw MLP in 13/60 cases; not capacity-matched. Do not pool V7 cases with earlier masks or treat seeds as independent graphs. The intervals are conditional on the first published mask and fixed controls.
+
+- [Summary tables](results/v7_summary/), [stage protocol](docs/V7_PROTOCOL.md), [archive manifest](archive/v7-neural.manifest.json), [audit](docs/V7_VERIFICATION.log), [37 tests](docs/V7_TESTS.log), [local replay](docs/V7_REPLAY.log), [cache-isolation execution note](docs/V7_EXECUTION_NOTE.md).
+- [Literature audit](docs/V8_LITERATURE_AUDIT.md), [Portuguese guide](docs/GUIA_V8_PT.md), [three simulated reviewer responses](docs/RESPONSE_TO_SIMULATED_REVIEW_V8.md).
+- V8 is the final author-review manuscript, not an accepted or submitted paper.
+
+### Verify and independently rerun V7
+
+Use the pinned V5/V6 dependencies and data fetch commands below.
+
+```bash
+export PYTHONHASHSEED=42 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+python -m unittest discover -s tests -v
+python -m scripts.restore_v6
+python -m scripts.restore_v7
+python -m scripts.verify_v7_archive
+python -m scripts.replay_v7
+python -m scripts.analyze_v7 --data data
+python -m scripts.make_v7_tables
+```
+
+To rerun rather than verify archived records (requires pinned upstream dependencies):
+
+```bash
+for graph in Cora CiteSeer Actor Texas Chameleon-filtered; do
+  for model in MLP GPR-GNN SGFormer; do
+    for seed in 42 43 44 45 46; do
+      python -m scripts.run_v7 --data data --dataset "$graph" --model "$model" --seed "$seed" --out replay/v7_neural
+    done
+  done
+done
+for graph in Texas Chameleon-filtered; do
+  for seed in 42 43 44 45 46; do
+    python -m scripts.run_v7 --data data --dataset "$graph" --model c-IGNN --seed "$seed" --out replay/v7_neural --cache replay/v7-ignn-cache
+  done
+done
+```
+
+The audit requires V6 records for prefix comparisons. Copy the restored V6 official/author blocks into the fresh analysis root to assess a rerun. CI includes a fresh Texas MLP seed-43 fit; check the run's reported prediction agreement, not only the pass/fail badge. Independently executed results can differ across software/hardware. The local re-execution fixtures do not substitute for independent human verification.
 
 ## Verified V6 extension (separate from V5)
 

@@ -1,0 +1,13 @@
+{
+  "planned_case_seeds": 85,
+  "actual_case_seeds": 85,
+  "planned_fits": 2490,
+  "candidate_fits": 2490,
+  "missing": [],
+  "complete_units": 17,
+  "conditions": 535,
+  "prefix_conditions": 107,
+  "prefix_exact_test_predictions": 107,
+  "prefix_exact_val_predictions": 107,
+  "prefix_max_abs_score_delta": 0.0
+}

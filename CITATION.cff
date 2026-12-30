@@ -4,6 +4,6 @@ title: "When Beating Randomized Edges Is Not Enough: Graph Utility Diagnostic"
 type: software
 authors:
   - name: "gnn-node-classification-benchmark contributors"
-version: "6.0.0-review"
+version: "8.0.0-review"
 date-released: 2026-12-30
 repository-code: "https://github.com/LucioVagner/gnn-node-classification-benchmark"

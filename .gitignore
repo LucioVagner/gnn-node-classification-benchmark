@@ -37,3 +37,11 @@ results/v6_author/
 results/v6_roman_parts/
 archive/v6-theory.zip
 archive/v6-official.zip
+
+cache-v7-ignn/
+cache-v7-replay/
+results/v7_neural/
+results/v7_replay/
+results/v7_restore_check/
+archive/v7-neural.zip
+v7logs/
